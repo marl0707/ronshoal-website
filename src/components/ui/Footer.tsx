@@ -24,7 +24,9 @@ export const Footer = () => {
                         <div className="flex flex-col gap-3 text-sm text-zinc-400">
                             <a href="/nfc" className="hover:text-white transition-colors">NFC・QR活用企画</a>
                             <a href="https://ikisatsu.ronshoal.com/" target="_blank" rel="noopener noreferrer" className="hover:text-white transition-colors">イキサツ</a>
-                            <a href="https://www.youtube.com/channel/UCSQU8xJGb8f_nQiT_uVwu1A" target="_blank" rel="noopener noreferrer" className="hover:text-white transition-colors">LOOP LAB（YouTube）</a>
+                            <a href="/aischool-slides" className="hover:text-white transition-colors">AIスクール（仮称・準備中）</a>
+                            <a href="/nittei-slides" className="hover:text-white transition-colors">みんなde日程調整（準備中）</a>
+                            {/* 2026-12-11 社長決定（秘書#5424）: LOOP LAB は HP から外す。事業ごとの資料は TOP の各カードから */}
                         </div>
                     </div>
 

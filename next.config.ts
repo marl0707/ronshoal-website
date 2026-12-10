@@ -18,6 +18,14 @@ const nextConfig: NextConfig = {
         { source: "/nfc", destination: "/nfc/index.html" },
         // 2026-12-10: NFC・QR活用企画の商談スライド（04_NFCts/outputs の HTML・noindex・秘書#5302）。URL を送って見てもらう用。
         { source: "/nfc-slides", destination: "/nfc-slides/index.html" },
+        // 2026-12-11: 事業別のスライド資料（秘書#5424・noindex）。/nfc-slides と同じ見た目の共通の枠で生成。
+        { source: "/kenshin-slides", destination: "/kenshin-slides/index.html" },
+        { source: "/ai-slides", destination: "/ai-slides/index.html" },
+        { source: "/aischool-slides", destination: "/aischool-slides/index.html" },
+        { source: "/ikisatsu-slides", destination: "/ikisatsu-slides/index.html" },
+        { source: "/nittei-slides", destination: "/nittei-slides/index.html" },
+        { source: "/ilp-slides", destination: "/ilp-slides/index.html" },
+        { source: "/malaysia-slides", destination: "/malaysia-slides/index.html" },
         // O.pickle community and the two event journals share the corporate domain.
         { source: "/opickle", destination: "/opickle/index.html" },
         { source: "/opickle/sponsorship", destination: "/opickle/sponsorship/index.html" },

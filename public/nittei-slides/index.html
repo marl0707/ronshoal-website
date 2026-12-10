@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="ja" class="nojs"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,follow"><title>みんなde日程調整｜ロンショール合同会社</title><meta name="description" content="複数人で打ち合わせの日程を決める必要のある方（チームの担当者、お客さまとの打ち合わせを調整する方）。"><link rel="canonical" href="https://www.ronshoal.com/nittei-slides"><meta property="og:title" content="みんなde日程調整｜ロンショール合同会社"><meta property="og:description" content="複数人で打ち合わせの日程を決める必要のある方（チームの担当者、お客さまとの打ち合わせを調整する方）。"><meta property="og:url" content="https://www.ronshoal.com/nittei-slides"><meta property="og:type" content="website"><meta property="og:site_name" content="Ronshoal LLC"><meta property="og:image" content="https://www.ronshoal.com/img/og-ronshoal.png"><meta name="twitter:card" content="summary_large_image"><link rel="icon" href="/favicon.ico"><style>
+:root{--ink:#1b1d21;--deep:#7a4b1f;--paper:#fff;--line:#d9dde3;--mid:#5a5f66;--tint:#f3f5f8;color-scheme:light}
+*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.7 "Hiragino Sans","Hiragino Kaku Gothic ProN","Yu Gothic",Meiryo,sans-serif}
+button,select{font:inherit;color:inherit;cursor:pointer}button{background:none;border:0}button:disabled{cursor:default;opacity:.4}
+a{color:inherit}button:focus-visible,select:focus-visible,a:focus-visible{outline:3px solid #d4462a;outline-offset:3px}
+h1,h2,h3,p{margin:0}
+header,footer{display:flex;align-items:center;gap:16px;padding:0 clamp(16px,4vw,64px)}
+header{height:58px;border-bottom:1px solid var(--line);justify-content:space-between}
+.wordmark{display:flex;align-items:center;gap:14px;min-width:0}
+.backHome{font-size:13px;text-decoration:none;border:1px solid var(--line);border-radius:20px;padding:3px 12px;white-space:nowrap}
+.hlogo{height:26px;width:auto}
+.utility{display:flex;align-items:center;gap:10px}
+.utility select,.utility button{border:1px solid var(--line);border-radius:6px;padding:5px 10px;font-size:13px;background:#fff}
+.wrap{height:calc(100dvh - 120px);overflow:auto}
+main{max-width:1600px;margin:auto;height:100%}
+.slide{min-height:100%;display:flex;flex-direction:column;justify-content:center;padding:clamp(24px,4vh,56px) clamp(22px,5vw,88px);animation:appear .3s ease-out}
+@keyframes appear{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+.eyebrow{font-size:12px;font-weight:700;letter-spacing:.16em;color:var(--deep);margin-bottom:10px}
+h1{font-family:"Hiragino Mincho ProN","Yu Mincho",serif;font-size:clamp(30px,3.8vw,64px);line-height:1.38;letter-spacing:-.03em;margin:.4em 0 .5em}
+h2{font-size:clamp(25px,2.8vw,46px);line-height:1.35;letter-spacing:-.03em}
+h3{font-size:clamp(16px,1.35vw,22px);line-height:1.45}
+.lead{margin-top:14px;color:var(--mid);max-width:46em;font-size:clamp(15px,1.1vw,18px)}
+.inner{width:100%}
+.hero{background:var(--deep);color:#fff}
+.hero .eyebrow{color:#fff;opacity:.85}.hero .lead{color:#e6ebf2}
+.k-cover{display:grid;grid-template-columns:1.15fr .85fr;padding:0;align-items:stretch}
+.covercopy{align-self:center;padding:clamp(28px,6vw,96px)}
+.coverside{background:rgba(255,255,255,.07);border-left:1px solid rgba(255,255,255,.16);padding:clamp(24px,4vw,64px);display:flex;flex-direction:column;justify-content:center;gap:10px}
+.cat{font-size:12px;letter-spacing:.16em;opacity:.8}.bizname{font-size:clamp(22px,2vw,32px);font-weight:700;line-height:1.4}
+.status{display:inline-block;align-self:flex-start;border:1px solid rgba(255,255,255,.5);border-radius:20px;padding:2px 12px;font-size:13px}
+.toc{list-style:none;margin:14px 0 0;padding:0;counter-reset:t;display:grid;gap:2px}
+.toc li{counter-increment:t}.toc button{color:#fff;opacity:.88;font-size:14px;padding:3px 0;text-align:left}
+.toc button::before{content:counter(t,decimal-leading-zero) "　";opacity:.6;font-size:12px}
+.toc button:hover{opacity:1;text-decoration:underline}
+.pill{display:inline-block;border-radius:100px;padding:10px 22px;font-weight:650;font-size:15px;text-decoration:none;background:var(--deep);color:#fff}
+.pill.light{background:#fff;color:var(--deep)}
+.k-cover .pill{margin-top:26px}
+.cards{display:grid;gap:16px;margin-top:clamp(20px,3.5vh,40px)}
+.cards.c1{grid-template-columns:1fr;max-width:760px}.cards.c2{grid-template-columns:repeat(2,1fr)}.cards.c3{grid-template-columns:repeat(3,1fr)}.cards.c4{grid-template-columns:repeat(2,1fr)}
+.card{background:var(--tint);border:1px solid var(--line);border-top:4px solid var(--deep);border-radius:8px;padding:clamp(16px,1.6vw,26px)}
+.card p{margin-top:8px;color:var(--mid);font-size:clamp(14px,1vw,16px)}
+.steps{list-style:none;margin:clamp(20px,3.5vh,40px) 0 0;padding:0;display:grid;gap:14px}
+.steps.c2{grid-template-columns:repeat(2,1fr)}.steps.c3{grid-template-columns:repeat(3,1fr)}.steps.c4{grid-template-columns:repeat(4,1fr)}.steps.c5{grid-template-columns:repeat(5,1fr)}
+.steps li{border-top:3px solid var(--deep);padding-top:14px}
+.steps .num{display:block;font:700 13px Georgia,serif;letter-spacing:.1em;color:var(--deep);margin-bottom:6px}
+.steps p{margin-top:6px;color:var(--mid);font-size:clamp(14px,1vw,16px)}
+.tbl{border-collapse:collapse;margin-top:clamp(18px,3vh,34px);width:100%;max-width:980px;font-size:clamp(14px,1.05vw,17px)}
+.tbl th,.tbl td{border-bottom:1px solid var(--line);padding:12px 14px;text-align:left;vertical-align:top}
+.tbl th{width:30%;background:var(--tint);font-weight:650}
+.note{margin-top:12px;font-size:13px;color:var(--mid);max-width:980px}
+.qa{margin:clamp(18px,3vh,34px) 0 0;display:grid;gap:12px;max-width:1000px}
+.qa div{border-left:3px solid var(--deep);padding:4px 0 4px 16px}
+.qa dt{font-weight:650}.qa dt::before{content:"Q. ";color:var(--deep)}
+.qa dd{margin:4px 0 0;color:var(--mid)}.qa dd::before{content:"A. "}
+.k-closing .inner{max-width:900px}
+.ctas{margin-top:28px}
+.links{list-style:none;padding:0;margin:18px 0 0;display:flex;flex-wrap:wrap;gap:8px 22px}
+.links a{color:#fff;font-size:15px}
+.company{margin-top:34px;font-size:13px;opacity:.85;line-height:1.9}.company a{color:#fff}
+footer{height:62px;border-top:1px solid var(--line);position:relative}
+.track{position:absolute;left:0;right:0;top:-1px;height:3px;background:transparent}.track i{display:block;height:100%;background:var(--deep);width:0;transition:width .25s}
+.count{font:600 14px Georgia,serif;letter-spacing:.06em;white-space:nowrap}
+.pagetitle{font-size:13px;color:var(--mid);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.navs{margin-left:auto;display:flex;gap:8px}
+.navs button{border:1px solid var(--line);border-radius:20px;padding:4px 16px;font-size:14px;white-space:nowrap}
+.navs button:last-child{color:#fff;background:var(--deep);border-color:var(--deep)}
+.js .slide{display:none}.js .slide.on{display:flex}.js .k-cover.on{display:grid}
+.nojs .utility,.nojs footer{display:none}.nojs .wrap{height:auto;overflow:visible}.nojs .slide{min-height:auto;border-bottom:1px solid var(--line)}
+:fullscreen .wrap{height:calc(100dvh - 120px)}
+@media(max-width:900px){.cards.c3,.cards.c4,.steps.c3,.steps.c4,.steps.c5{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:760px){body{font-size:14px}header{height:50px;gap:8px}.backHome{padding:2px 9px;font-size:12px}.hlogo{display:none}
+.utility{gap:6px}.utility select{max-width:150px}.utility button{padding:5px 8px}
+.wrap{height:calc(100dvh - 106px)}footer{height:56px;gap:10px}.pagetitle{display:none}
+.slide{justify-content:flex-start;padding:24px 20px}
+.k-cover{grid-template-columns:1fr}.toc{display:none}.covercopy{padding:30px 22px 10px}.coverside{border-left:0;border-top:1px solid rgba(255,255,255,.16);padding:18px 22px 26px}
+.cards.c2,.cards.c3,.cards.c4,.steps.c2,.steps.c3,.steps.c4,.steps.c5{grid-template-columns:1fr}
+.tbl th{width:36%}.tbl th,.tbl td{padding:10px}}
+@media print{header,footer{display:none}.wrap{height:auto;overflow:visible}.js .slide{display:flex!important;break-after:page;min-height:100vh}.js .k-cover{display:grid!important}}
+</style></head><body>
+<header><span class="wordmark"><a class="backHome" href="https://www.ronshoal.com/">← ロンショール</a><img class="hlogo" src="/img/ronshoal-logo.png" alt="Ronshoal LLC"></span><div class="utility"><select id="menu" aria-label="スライド一覧"><option value="1">01　表紙</option><option value="2">02　こんな方へ</option><option value="3">03　仕組み</option><option value="4">04　特長</option><option value="5">05　想定の使い方</option><option value="6">06　安心して使う</option><option value="7">07　今後の予定</option><option value="8">08　提供状況</option><option value="9">09　よくある質問</option><option value="10">10　お問い合わせ</option></select><button id="full" type="button">全画面</button></div></header>
+<div class="wrap" id="wrap"><main id="deck">
+<section class="slide k-cover hero" id="s1" aria-label="1 表紙"><div class="covercopy"><p class="eyebrow">MINNA DE NITTEI CHOUSEI</p><h1>みんなde日程調整<br>空き時間を、順に重ねて決める。</h1><p class="lead">複数人の打ち合わせ日程を、リンク1本をリレーするだけで決めるサービスです。現在、準備中です。</p><button type="button" class="pill light" data-go="2">内容を見る <span aria-hidden="true">→</span></button></div><div class="coverside"><p class="cat">その他の事業</p><p class="bizname">みんなde日程調整</p><p class="status">準備中</p><ol class="toc"><li><button type="button" data-go="2">こんな方へ</button></li><li><button type="button" data-go="3">仕組み</button></li><li><button type="button" data-go="4">特長</button></li><li><button type="button" data-go="5">想定の使い方</button></li><li><button type="button" data-go="6">安心して使う</button></li><li><button type="button" data-go="7">今後の予定</button></li><li><button type="button" data-go="8">提供状況</button></li><li><button type="button" data-go="9">よくある質問</button></li><li><button type="button" data-go="10">お問い合わせ</button></li></ol></div></section>
+<section class="slide k-points " id="s2" aria-label="2 こんな方へ"><div class="inner"><p class="eyebrow">FOR YOU</p><h2>こんなお悩みはありませんか</h2><div class="cards c3"><div class="card"><h3>空き時間の出し合いが煩雑</h3><p>こちらが3人、相手が1〜2人のとき、全員の空きを聞いて回って時間を決めるのに手間がかかる。</p></div><div class="card"><h3>カレンダー共有を頼みづらい</h3><p>同席者に「空き時間の共有設定をお願いします」と頼むのは、お互いに面倒。</p></div><div class="card"><h3>予定の中身は見せたくない</h3><p>知りたいのは空いているかどうかだけ。予定の件名や内容まで見せる必要はない。</p></div></div></div></section>
+<section class="slide k-steps " id="s3" aria-label="3 仕組み"><div class="inner"><p class="eyebrow">HOW IT WORKS</p><h2>リンクを順に回して決める</h2><p class="lead">参加者が順々に空き時間を重ね、最後の人が日時を選んで予約します。</p><ol class="steps c4"><li><span class="num">01</span><h3>打ち合わせを作る</h3><p>主催者がGoogleでログインし、件名・長さ・期間・時間帯と、こちら側・相手方の人数を選びます。リンクが1本できます。</p></li><li><span class="num">02</span><h3>リンクを次の人へ回す</h3><p>リンクを開いた人がGoogleでログインすると、全員が空いている時間だけが残ります。次の人へ同じように回します。</p></li><li><span class="num">03</span><h3>お客さまが日時を選ぶ</h3><p>お客さまには選べる日時の一覧が表示されます。選んで、名前・会社・メールを入れれば予約できます。</p></li><li><span class="num">04</span><h3>予定が登録される</h3><p>予約の直前に空きを取り直して確認し、主催者のカレンダーにGoogle Meet付きの予定を作成。出席者全員に招待が届きます。</p></li></ol></div></section>
+<section class="slide k-points " id="s4" aria-label="4 特長"><div class="inner"><p class="eyebrow">FEATURES</p><h2>特長</h2><div class="cards c4"><div class="card"><h3>予定の中身は見ない</h3><p>取得するのは「空いているか」の時間帯だけ。予定の件名や内容は読みません。</p></div><div class="card"><h3>カレンダー共有の依頼が不要</h3><p>各自がGoogleでログインするだけ。事前の共有設定をお願いする必要はありません。</p></div><div class="card"><h3>お客さまのログインは任意</h3><p>最後の人はログインしなくても、残った時間から選んで予約できます。ログインすれば、その人の空きでさらに絞り込めます。</p></div><div class="card"><h3>相手方が複数でも対応</h3><p>相手方が複数人のときは、相手側でも順に空きを重ねて次の方へ回せます。人数が未定でも始められます。</p></div><div class="card"><h3>直前の再確認</h3><p>予約の直前に全員の空きを取り直すので、直前に埋まった時間で予約されることを防げます。</p></div></div></div></section>
+<section class="slide k-points " id="s5" aria-label="5 想定の使い方"><div class="inner"><p class="eyebrow">USE CASES</p><h2>想定の使い方</h2><p class="lead">準備中のため実績はありません。次のような場面を想定しています。</p><div class="cards c3"><div class="card"><h3>お客さまとの打ち合わせ</h3><p>こちら側の複数人と、お客さま1〜2名の打ち合わせ日程を決める。</p></div><div class="card"><h3>社内だけの会議</h3><p>社内の複数人で、共通の空き時間を見つけてその場で日時を決める。</p></div><div class="card"><h3>同席者が増える打ち合わせ</h3><p>同席者が増えても、リンクを次の人に回すだけで共通の空きが絞り込まれる。</p></div></div></div></section>
+<section class="slide k-points " id="s6" aria-label="6 安心して使う"><div class="inner"><p class="eyebrow">PRIVACY</p><h2>安心して使うために</h2><div class="cards c3"><div class="card"><h3>参加者に見えるのは最小限</h3><p>ほかの参加者に表示されるのは、空いているかどうか（○／─）と参加者の名前だけです。</p></div><div class="card"><h3>お客さまには選べる日時だけ</h3><p>お客さまには、社内の順番や予定の様子は見せず、選べる日時を一覧で表示します。</p></div><div class="card"><h3>許可はいつでも取り消せる</h3><p>Googleアカウントの設定から、アクセス許可をいつでも取り消せます。</p></div></div></div></section>
+<section class="slide k-points " id="s7" aria-label="7 今後の予定"><div class="inner"><p class="eyebrow">ROADMAP</p><h2>今後の予定</h2><p class="lead">最初の版では、次のことは対象外です。必要性を見ながら検討します。</p><div class="cards c3"><div class="card"><h3>Google以外のカレンダー</h3><p>他のカレンダーや日程調整アプリへの対応。</p></div><div class="card"><h3>予約後の変更・キャンセル</h3><p>予約した日時の変更やキャンセルの操作。</p></div><div class="card"><h3>リマインド</h3><p>打ち合わせ前の通知。</p></div></div></div></section>
+<section class="slide k-table " id="s8" aria-label="8 提供状況"><div class="inner"><p class="eyebrow">STATUS</p><h2>現在の提供状況</h2><table class="tbl"><tbody><tr><th scope="row">サービス名</th><td>みんなde日程調整</td></tr><tr><th scope="row">状態</th><td>準備中（まだご利用いただけません）</td></tr><tr><th scope="row">ログイン</th><td>Googleアカウント</td></tr><tr><th scope="row">公開・料金</th><td>決まり次第、お知らせします</td></tr><tr><th scope="row">運営</th><td>ロンショール合同会社</td></tr></tbody></table><p class="note">公開時期・料金などは未定です。決まり次第お知らせします。</p></div></section>
+<section class="slide k-qa " id="s9" aria-label="9 よくある質問"><div class="inner"><p class="eyebrow">Q&amp;A</p><h2>よくある質問</h2><dl class="qa"><div><dt>いつから使えますか。</dt><dd>現在準備中です。公開が決まり次第、お知らせします。</dd></div><div><dt>予定の内容は見られてしまいますか。</dt><dd>いいえ。取得するのは「空いている・埋まっている」の時間帯だけで、予定の件名や内容は読みません。</dd></div><div><dt>お客さまもGoogleアカウントが必要ですか。</dt><dd>最後の人（お客さま）のログインは任意です。ログインしなくても、残った時間から選んで予約できます。</dd></div><div><dt>Google以外のカレンダーでも使えますか。</dt><dd>最初の版はGoogleカレンダーが対象です。他のカレンダーへの対応は今後の検討です。</dd></div></dl></div></section>
+<section class="slide k-closing hero end" id="s10" aria-label="10 お問い合わせ"><div class="inner"><p class="eyebrow">CONTACT</p><h2>公開のお知らせを受け取る</h2><p class="lead">公開が決まりましたらお知らせします。ご興味のある方・ご相談は、メールでご連絡ください。</p><div class="ctas"><a class="pill light" href="mailto:info@ronshoal.com">info@ronshoal.com に連絡する</a></div><ul class="links"><li><a href="https://www.ronshoal.com/">ロンショール合同会社</a></li></ul><p class="company">ロンショール合同会社（Ronshoal LLC）<br>お問い合わせ: <a href="mailto:info@ronshoal.com">info@ronshoal.com</a></p></div></section>
+</main></div>
+<footer><div class="track"><i id="bar"></i></div><span id="count" class="count"></span><span class="pagetitle" id="pageTitle" aria-live="polite"></span><div class="navs"><button id="prev" type="button">← 前へ</button><button id="next" type="button">次へ →</button></div></footer>
+<script>
+(function(){
+ var d=document.documentElement;d.className=d.className.replace('nojs','js');
+ var S=[].slice.call(document.querySelectorAll('.slide')),n=S.length,cur=0;if(!n)return;
+ var menu=document.getElementById('menu'),prev=document.getElementById('prev'),next=document.getElementById('next');
+ var count=document.getElementById('count'),title=document.getElementById('pageTitle'),bar=document.getElementById('bar'),wrap=document.getElementById('wrap');
+ function pad(x){return (x<10?'0':'')+x}
+ function show(i,push){i=Math.max(0,Math.min(n-1,i));S[cur].classList.remove('on');cur=i;S[i].classList.add('on');
+  menu.value=String(i+1);count.textContent=pad(i+1)+' / '+pad(n);title.textContent=menu.options[i].text.replace(/^\d+\s+/,'');
+  bar.style.width=((i+1)/n*100)+'%';prev.disabled=i===0;next.disabled=i===n-1;wrap.scrollTop=0;
+  if(push!==false&&history.replaceState)history.replaceState(null,'','#'+(i+1));}
+ menu.addEventListener('change',function(){show(+menu.value-1)});
+ prev.addEventListener('click',function(){show(cur-1)});next.addEventListener('click',function(){show(cur+1)});
+ document.addEventListener('click',function(e){var b=e.target.closest('[data-go]');if(b){show(+b.getAttribute('data-go')-1)}});
+ document.addEventListener('keydown',function(e){if(e.target.tagName==='SELECT'||e.altKey||e.metaKey||e.ctrlKey)return;
+  if(e.key==='ArrowRight'||e.key==='PageDown'){show(cur+1);e.preventDefault()}else if(e.key==='ArrowLeft'||e.key==='PageUp'){show(cur-1);e.preventDefault()}
+  else if(e.key==='Home'){show(0)}else if(e.key==='End'){show(n-1)}});
+ var x0=null,y0=null;wrap.addEventListener('touchstart',function(e){var t=e.touches&&e.touches[0];if(!t)return;x0=t.clientX;y0=t.clientY},{passive:true});
+ wrap.addEventListener('touchend',function(e){var t=e.changedTouches&&e.changedTouches[0];if(x0===null||!t)return;var dx=t.clientX-x0,dy=t.clientY-y0;
+  if(Math.abs(dx)>60&&Math.abs(dx)>Math.abs(dy)*1.5){show(cur+(dx<0?1:-1))}x0=null},{passive:true});
+ var fb=document.getElementById('full');if(!d.requestFullscreen){fb.hidden=true}else{fb.addEventListener('click',function(){
+  if(document.fullscreenElement){document.exitFullscreen()}else{d.requestFullscreen()}})}
+ document.addEventListener('fullscreenchange',function(){fb.textContent=document.fullscreenElement?'全画面を終了':'全画面'});
+ window.addEventListener('hashchange',function(){var g=parseInt((location.hash||'').slice(1),10);if(g>0&&g-1!==cur)show(g-1,false)});
+ var h=parseInt((location.hash||'').slice(1),10);S[0].classList.remove('on');cur=0;S[0].classList.add('on');show(h>0?h-1:0,false);
+})();
+</script></body></html>
