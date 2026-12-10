@@ -20,10 +20,9 @@
       tags: ['自ら設計', '自ら実装', '運用まで考える'],
       phrase: '考える。つくる。<br>使える形にする。',
       caption: 'アイデアから設計・実装・運用へ進む流れの概念図。',
-      introduction: '業務システム、Webサービス、AI活用、データ連携。会社のAI事業では、使う人の仕事に馴染む仕組みを設計・開発しています。iOSアプリの共同開発では、瀬島 和樹が制作し、依頼者が販売を担います。',
+      introduction: '業務システム、Webサービス、AI活用、データ連携。会社のAI事業では、使う人の仕事に馴染む仕組みを設計・開発しています。',
       workTitle: '実際の取り組みを、見る。',
       works: [
-        ['CO-CREATION', 'iOSアプリ共同開発', 'アイデアを持つ方と仕様を詰め、使えるアプリへ。進め方と相談条件を公開しています。', 'https://www.ronshoal.com/app-co-creation.html', '共同開発の進め方を見る', 'app'],
         ['CONVERSATION', 'AIチャットBOT「ロン」', '会社の事業を案内し、必要な情報への入口をつくるチャットBOT。', 'https://www.ronshoal.com/#ron', 'ロンのいる公式サイトへ', 'chat'],
         ['MEDIA', 'I LOVE PICKLEBALL', '自社のAI社員システムを、情報発信とサイト運営で実践する取り組み。', 'https://www.ronshoal.com/pickleball', 'メディアを見る', 'court'],
         ['MEDIA', 'マレーシア生活情報局', 'マレーシアの暮らしを扱う情報メディア。自社のサイト運営の実践例です。', 'https://www.ronshoal.com/malaysia', '生活情報局を見る', 'world']
