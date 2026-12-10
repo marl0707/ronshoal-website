@@ -1,4 +1,5 @@
 import type { Metadata } from 'next';
+import { siteOpenGraph } from '@/lib/site-meta';
 import { Footer } from '@/components/ui/Footer';
 
 // 運営者情報。2026-09-02 新設。
@@ -15,6 +16,7 @@ export const metadata: Metadata = {
     description:
         'ロンショール合同会社（Ronshoal LLC）の運営者情報。会社名・代表者・設立年・事業内容と、お問い合わせ先メールアドレスを記載しています。',
     alternates: { canonical: 'https://www.ronshoal.com/operator' },
+    openGraph: siteOpenGraph('/operator', '運営者情報｜ロンショール合同会社', 'ロンショール合同会社（Ronshoal LLC）の運営者情報です。'),
 };
 
 const ROWS: { label: string; value: React.ReactNode }[] = [
@@ -25,10 +27,12 @@ const ROWS: { label: string; value: React.ReactNode }[] = [
         label: '事業内容',
         value: (
             <ul className="list-disc pl-5 space-y-1">
-                <li>労災二次健診システム「健診プラス」の提供・運営</li>
-                <li>AI駆動のシステム受託開発「AI Burger」</li>
-                <li>Webメディアの運営（I LOVE PICKLEBALL／マレーシア生活情報局）</li>
-                <li>医療・テクノロジー領域のビジネスコンサルティング</li>
+                <li>医療関連事業：労災保険の二次健康診断「健診プラス」</li>
+                <li>AI事業：AI導入支援・システム開発・AI秘書システム（自社運用）・AIチャットBOT「ロン」</li>
+                <li>NFC・QR活用企画（谷口松雄堂のNFC-TSの代理店）</li>
+                <li>イキサツ（保存したLINEのトークを、元の発言から出典付きで検索できるサービス）</li>
+                <li>YouTubeチャンネル「LOOP LAB」の共同運営</li>
+                <li>自社サイトの運営（I LOVE PICKLEBALL／マレーシア生活情報局）</li>
             </ul>
         ),
     },

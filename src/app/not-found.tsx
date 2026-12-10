@@ -54,11 +54,11 @@ export default function NotFound() {
                     </div>
 
                     <div className="mt-12 flex flex-wrap justify-center gap-4 text-sm font-medium">
-                        <Link href="/kenshin" className="text-gray-500 hover:text-black transition-colors underline-offset-4 hover:underline">健診プラス</Link>
+                        <Link href="/kenshin.html" className="text-gray-500 hover:text-black transition-colors underline-offset-4 hover:underline">健診プラス</Link>
                         <span className="text-gray-300">|</span>
-                        <Link href="/ai" className="text-gray-500 hover:text-black transition-colors underline-offset-4 hover:underline">AI Burger</Link>
+                        <Link href="/ai.html" className="text-gray-500 hover:text-black transition-colors underline-offset-4 hover:underline">AI事業</Link>
                         <span className="text-gray-300">|</span>
-                        <Link href="/company" className="text-gray-500 hover:text-black transition-colors underline-offset-4 hover:underline">会社紹介</Link>
+                        <Link href="/operator" className="text-gray-500 hover:text-black transition-colors underline-offset-4 hover:underline">運営者情報</Link>
                     </div>
                 </FadeIn>
             </div>
