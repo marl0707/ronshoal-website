@@ -14,7 +14,7 @@ import { Footer } from '@/components/ui/Footer';
 export const metadata: Metadata = {
     title: '運営者情報｜ロンショール合同会社',
     description:
-        'ロンショール合同会社（Ronshoal LLC）の運営者情報。会社名・代表者・設立年・事業内容と、お問い合わせ先メールアドレスを記載しています。',
+        'ロンショール合同会社（Ronshoal LLC）の運営者情報。会社名・代表者・所在地・設立年・事業内容と、お問い合わせ先メールアドレスを記載しています。',
     alternates: { canonical: 'https://www.ronshoal.com/operator' },
     openGraph: siteOpenGraph('/operator', '運営者情報｜ロンショール合同会社', 'ロンショール合同会社（Ronshoal LLC）の運営者情報です。'),
 };
@@ -22,6 +22,7 @@ export const metadata: Metadata = {
 const ROWS: { label: string; value: React.ReactNode }[] = [
     { label: '運営者', value: 'ロンショール合同会社（Ronshoal LLC）' },
     { label: '代表者', value: '代表社員　瀬島 和樹' },
+    { label: '所在地', value: '兵庫県神戸市' },
     { label: '設立', value: '2020年' },
     {
         label: '事業内容',
@@ -55,6 +56,7 @@ export default function OperatorPage() {
         url: 'https://www.ronshoal.com',
         foundingDate: '2020',
         founder: { '@type': 'Person', name: '瀬島 和樹' },
+        address: { '@type': 'PostalAddress', addressRegion: '兵庫県', addressLocality: '神戸市', addressCountry: 'JP' },
         email: 'info@ronshoal.com',
     };
 
