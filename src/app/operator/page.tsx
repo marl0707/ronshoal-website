@@ -32,7 +32,8 @@ const ROWS: { label: string; value: React.ReactNode }[] = [
                 <li>AI事業：AI導入支援・システム開発・AI秘書システム（自社運用）・AIチャットBOT「ロン」</li>
                 <li>NFC・QR活用企画（谷口松雄堂のNFC-TSの代理店）</li>
                 <li>イキサツ（保存したLINEのトークを、元の発言から出典付きで検索できるサービス）</li>
-                <li>YouTubeチャンネル「LOOP LAB」の共同運営</li>
+                <li>AIスクール（仮称）：小さな会社の経営者・個人事業主向けの3か月入門コース（準備中）</li>
+                <li>みんなde日程調整：複数人の打ち合わせ日程を決めるサービス（準備中）</li>
                 <li>自社サイトの運営（I LOVE PICKLEBALL／マレーシア生活情報局）</li>
             </ul>
         ),
