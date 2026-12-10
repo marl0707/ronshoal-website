@@ -9,7 +9,7 @@
       workTitle: '事業の、具体的な入口。',
       works: [
         ['MEDICAL', '健診プラス', '訪問型の労災二次健診。会社の医療関連事業を紹介しています。', 'https://www.ronshoal.com/kenshin.html', '医療関連事業を見る', 'medical'],
-        ['AI & SYSTEMS', 'AIを、仕事の仕組みに。', '導入支援、システム開発、自社のAI社員システム、案内役のロン。', 'https://www.ronshoal.com/ai.html', 'AI事業を見る', 'systems']
+        ['AI & SYSTEMS', 'AIを、仕事の仕組みに。', '導入支援、システム開発、自社のAI秘書システム、案内役のロン。', 'https://www.ronshoal.com/ai.html', 'AI事業を見る', 'systems']
       ],
       closeTitle: '離れていても、<br>判断と実行をつなぐ。',
       closeBody: 'マレーシアでの暮らしと、日本の事業。経営の視点は、仕組みをつくることや、家族の環境を選ぶことにもつながっています。',
@@ -24,7 +24,7 @@
       workTitle: '実際の取り組みを、見る。',
       works: [
         ['CONVERSATION', 'AIチャットBOT「ロン」', '会社の事業を案内し、必要な情報への入口をつくるチャットBOT。', 'https://www.ronshoal.com/#ron', 'ロンのいる公式サイトへ', 'chat'],
-        ['MEDIA', 'I LOVE PICKLEBALL', '自社のAI社員システムを、情報発信とサイト運営で実践する取り組み。', 'https://www.ronshoal.com/pickleball', 'メディアを見る', 'court'],
+        ['MEDIA', 'I LOVE PICKLEBALL', '自社のAI秘書システムのもとで、情報発信とサイト運営を続ける取り組み。', 'https://www.ronshoal.com/pickleball', 'メディアを見る', 'court'],
         ['MEDIA', 'マレーシア生活情報局', 'マレーシアの暮らしを扱う情報メディア。自社のサイト運営の実践例です。', 'https://www.ronshoal.com/malaysia', '生活情報局を見る', 'world']
       ],
       closeTitle: 'つくった仕組みを、<br>日常へ戻す。',
@@ -104,7 +104,7 @@
     athlete: `<section class="role-hero athlete-court" aria-labelledby="role-title"><div><p class="court-label">PLAY / KNOW / CONTINUE</p>${heading}${tags}<div class="court-actions"><a href="#practice">プレーヤーとして ↓</a><a href="#work">競技を知る入口 ↓</a></div></div>${art}</section>`
   }[role];
   const perspectives = {
-    founder: `<section class="role-perspective founder-editorial" aria-labelledby="perspective-title"><p class="role-eyebrow">MANAGEMENT / 二つの事業をつなぐ</p><h2 id="perspective-title">仕事の現場と、<br>仕組みの現場を見つめる。</h2><div class="perspective-columns"><article><span>01 / HEALTHCARE</span><h3>医療関連事業</h3><p>健診プラスでは、訪問型の労災二次健診を扱っています。健康に関わる事業の入口を、会社の公式サイトで紹介しています。</p></article><article><span>02 / AI & SYSTEMS</span><h3>AI事業</h3><p>AIの導入支援やシステム開発に加え、自社でもAI社員システムを利用。事業で使う仕組みを、自社のメディア運営でも実践しています。</p></article></div><p class="perspective-note">実際の事業内容と相談の窓口は、この下の公式ページからご覧いただけます。</p></section>`,
+    founder: `<section class="role-perspective founder-editorial" aria-labelledby="perspective-title"><p class="role-eyebrow">MANAGEMENT / 二つの事業をつなぐ</p><h2 id="perspective-title">仕事の現場と、<br>仕組みの現場を見つめる。</h2><div class="perspective-columns"><article><span>01 / HEALTHCARE</span><h3>医療関連事業</h3><p>健診プラスでは、訪問型の労災二次健診を扱っています。健康に関わる事業の入口を、会社の公式サイトで紹介しています。</p></article><article><span>02 / AI & SYSTEMS</span><h3>AI事業</h3><p>AIの導入支援やシステム開発に加え、自社でもAI秘書システムを利用。事業で使う仕組みを、自社のメディア運営でも実践しています。</p></article></div><p class="perspective-note">実際の事業内容と相談の窓口は、この下の公式ページからご覧いただけます。</p></section>`,
     maker: `<section class="role-perspective maker-process" aria-labelledby="perspective-title"><p class="role-eyebrow">HOW I MAKE / 制作の視点</p><h2 id="perspective-title">使う場面から、<br>運用する日々まで。</h2><ol class="process-rail"><li><span>01 / DESIGN</span><h3>使う人の一日を考える。</h3><p>更新する人、運用する人、受け取る人。必要な画面と情報の流れを、ひとつの仕組みとして考える。</p></li><li><span>02 / BUILD</span><h3>動く形にする。</h3><p>業務基盤、Webサービス、情報の導線。アイデアを説明するだけでなく、実際に使える形へ実装する。</p></li><li><span>03 / RUN</span><h3>使い続けることを考える。</h3><p>つくった後の日常へ、仕組みを戻す。見た目とともに、更新や運用の継続性を考える。</p></li></ol></section>`,
     researcher: `<section class="role-perspective research-lens" aria-labelledby="perspective-title"><div><p class="role-eyebrow">A RESEARCHER'S VIEW / 研究から続く視点</p><h2 id="perspective-title">小さな世界から、<br>暮らしを見つめる。</h2><p>子どもの腸内細菌を研究した経験を出発点に、健康長寿を人生のテーマとして考えています。仕事、運動、食事、家族。生活のなかで起こる変化にも、条件や関係性を見つめる視点をつないでいます。</p><ul class="research-keywords"><li>観察する</li><li>関係を考える</li><li>結論を急がない</li></ul></div>${art}</section>`,
     athlete: `<section class="role-perspective athlete-values" aria-labelledby="perspective-title"><p class="role-eyebrow">ON & OFF THE COURT / 続けるために</p><h2 id="perspective-title">勝敗とともに、<br>大切にしていること。</h2><div class="perspective-columns"><article><span>01 / PLAY</span><h3>遊びと、仲間。</h3><p>相手と向き合い、一球ごとに反応する。考えることの多い日々のなかに、コートで身体を動かす時間を持つ。</p></article><article><span>02 / CONTINUE</span><h3>長く楽しめる身体。</h3><p>スポーツを健康長寿の一部として捉える。勝敗だけに限らず、長く楽しめること、続けられることも大切にする。</p></article></div></section>`

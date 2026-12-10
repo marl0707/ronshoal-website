@@ -38,7 +38,7 @@
       .forEach((el) => io.observe(el));
   }
 
-  /* ── AI社員システム 稼働日数（2026-05-16 始動 = 本番サイトのNEWSが根拠） ── */
+  /* ── （未使用）旧AI社員システム 稼働日数（2026-05-16 始動 = 本番サイトのNEWSが根拠） ── */
   const DAYS = (() => {
     const start = new Date("2026-05-16T00:00:00+09:00");
     return Math.max(1, Math.floor((Date.now() - start.getTime()) / 86400000) + 1);
