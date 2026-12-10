@@ -1,0 +1,12 @@
+.biz-more{margin-top:40px}
+.biz-more-title{font-family:var(--disp);font-size:11px;letter-spacing:.18em;color:var(--mut);margin:0 0 14px;font-weight:600}
+.biz-more-title span{margin-left:12px;letter-spacing:.08em;color:var(--ink)}
+.biz-more-list{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.biz-more-list a{display:flex;flex-direction:column;gap:8px;height:100%;padding:22px;background:var(--card);border:1px solid var(--line);border-radius:10px;color:var(--ink);text-decoration:none;transition:border-color .2s}
+.biz-more-list a:hover{border-color:var(--blue)}
+.biz-more-list a:focus-visible{outline:3px solid var(--blue);outline-offset:3px}
+.biz-more-list em{font-style:normal;font-family:var(--disp);font-size:10px;letter-spacing:.16em;color:var(--blue)}
+.biz-more-list strong{font-size:17px;line-height:1.5}
+.biz-more-list span{font-size:12px;line-height:1.9;color:var(--mut)}
+.biz-more-list b{margin-top:auto;padding-top:6px;font-size:12px;font-weight:500;color:var(--blue)}
+@media(max-width:900px){.biz-more-list{grid-template-columns:1fr}}

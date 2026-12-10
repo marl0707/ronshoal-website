@@ -140,6 +140,9 @@ const nextConfig: NextConfig = {
       // permanent:false=307。7週間 404 で SEO 資産は既に無く、301 のキャッシュ固定は取り消しを難しくするだけ。
       { source: "/nfcts", destination: "https://app.nfc-ts.com/", permanent: false },
       { source: "/nfcts/:path*", destination: "https://app.nfc-ts.com/", permanent: false },
+      // 古い NFCts 紹介ページ（src/app/services/nfcts）は 2026-12-10 社長判断で /nfc「NFC・QR活用企画」へ集約（秘書#5320）。
+      { source: "/services/nfcts", destination: "/nfc", permanent: false },
+      { source: "/services/nfcts/:path*", destination: "/nfc", permanent: false },
       // iOSアプリ共同開発は 2026-12-10 社長判断で保留・HPから外した（秘書#5320）。ページ本体は public/ に残す。再開時はこの2行を消してリンクを戻す。
       { source: "/app-co-creation.html", destination: "/ai.html", permanent: false },
       { source: "/app-co-creation", destination: "/ai.html", permanent: false },
