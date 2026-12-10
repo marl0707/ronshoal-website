@@ -14,6 +14,8 @@ const nextConfig: NextConfig = {
         { source: "/secret", destination: "/personal/index.html" },
         { source: "/ai", destination: "/ai.html" },
         { source: "/kenshin", destination: "/kenshin.html" },
+        // 2026-12-10: NFC・QR活用企画（NFC-TS代理店ページ）。本体は marl0707/NFCts_web の nfcts-site を base=/nfc/ でビルドした静的ファイル。
+        { source: "/nfc", destination: "/nfc/index.html" },
         // O.pickle community and the two event journals share the corporate domain.
         { source: "/opickle", destination: "/opickle/index.html" },
         { source: "/opickle/sponsorship", destination: "/opickle/sponsorship/index.html" },
