@@ -143,6 +143,9 @@ const nextConfig: NextConfig = {
       // 古い NFCts 紹介ページ（src/app/services/nfcts）は 2026-12-10 社長判断で /nfc「NFC・QR活用企画」へ集約（秘書#5320）。
       { source: "/services/nfcts", destination: "/nfc", permanent: false },
       { source: "/services/nfcts/:path*", destination: "/nfc", permanent: false },
+      // AI社員システム（28名・5部署）は 2026-12-10 社長判断で廃止し、AI秘書の仕組みに統合（秘書#5320）。紹介ページはAI事業ページの該当章へ。
+      { source: "/ai-team", destination: "/ai.html#organization", permanent: false },
+      { source: "/ai-team/:path*", destination: "/ai.html#organization", permanent: false },
       // iOSアプリ共同開発は 2026-12-10 社長判断で保留・HPから外した（秘書#5320）。ページ本体は public/ に残す。再開時はこの2行を消してリンクを戻す。
       { source: "/app-co-creation.html", destination: "/ai.html", permanent: false },
       { source: "/app-co-creation", destination: "/ai.html", permanent: false },
