@@ -700,5 +700,6 @@ canvas { max-width: 100%; display: block; }
   .biz { gap: 16px; }
   .biz > a { justify-self: start; }
   .co-table div { flex-direction: column; gap: 4px; padding: 14px 0; }
+  .co-table dt { flex: none; }
   .foot-base { flex-direction: column; align-items: flex-start; padding-bottom: 44px; }
 }
