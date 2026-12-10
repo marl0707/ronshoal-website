@@ -78,11 +78,11 @@ export default function OperatorPage() {
                     </dl>
 
                     <p className="mt-10 text-xs text-gray-500 leading-relaxed">
-                        お問い合わせは上記メールアドレス、または
-                        <a href="/contact" className="text-blue-600 underline hover:no-underline mx-1">お問い合わせフォーム</a>
-                        よりご連絡ください。個人情報の取り扱いについては
+                        お問い合わせは上記メールアドレスへお送りください。窓口のご案内は
+                        <a href="/contact" className="text-blue-600 underline hover:no-underline mx-1">お問い合わせページ</a>
+                        に、個人情報の取り扱いは
                         <a href="/privacy" className="text-blue-600 underline hover:no-underline mx-1">プライバシーポリシー</a>
-                        をご確認ください。
+                        に記載しています。
                     </p>
                 </div>
                 <Footer />
