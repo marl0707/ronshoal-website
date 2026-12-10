@@ -1371,3 +1371,6 @@ img {
   animation: none !important;
   transition: none !important;
 }
+
+/* 2026-12-11（秘書#5402）: 見出しの語中改行を防ぐ（TOP の style.css と同じ） */
+.nw { white-space: nowrap; display: inline-block; }

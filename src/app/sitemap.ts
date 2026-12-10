@@ -15,7 +15,6 @@ const BASE = 'https://www.ronshoal.com';
 export default function sitemap(): MetadataRoute.Sitemap {
     return [
         { url: `${BASE}/`, changeFrequency: 'monthly', priority: 1.0 },
-        { url: `${BASE}/secret`, changeFrequency: 'monthly', priority: 0.8 },
         { url: `${BASE}/kenshin.html`, changeFrequency: 'monthly', priority: 0.9 },
         { url: `${BASE}/ai.html`, changeFrequency: 'monthly', priority: 0.9 },
         { url: `${BASE}/nfc`, changeFrequency: 'monthly', priority: 0.7 },

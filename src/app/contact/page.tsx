@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { siteOpenGraph } from "@/lib/site-meta";
 import { Footer } from "@/components/ui/Footer";
 import { LegalLayout, Section } from "@/components/legal/LegalLayout";
 
@@ -7,9 +8,10 @@ export const metadata: Metadata = {
     description:
         "ロンショール合同会社へのお問い合わせ窓口です。事業のご相談、メディア掲載、広告掲載についてはメールにてご連絡ください。",
     alternates: { canonical: "https://www.ronshoal.com/contact" },
+    openGraph: siteOpenGraph("/contact", "お問い合わせ | ロンショール合同会社", "ロンショール合同会社へのお問い合わせ窓口です。ご相談・ご依頼はメールでお送りください。"),
 };
 
-const MAIL = "sejimakazuki@ronshoal.com";
+const MAIL = "info@ronshoal.com";
 
 export default function ContactPage() {
     return (

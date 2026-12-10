@@ -2,25 +2,34 @@ export const Footer = () => {
     return (
         <footer className="bg-zinc-950 text-white py-20">
             <div className="max-w-6xl mx-auto px-6">
-                <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-12 mb-16">
+                <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-12 mb-16">
                     <div className="space-y-4">
                         <h4 className="text-lg font-bold text-blue-400 mb-6">医療関連事業</h4>
                         <div className="flex flex-col gap-3 text-sm text-zinc-400">
-                            <a href="/services/kenshin-plus" className="hover:text-white transition-colors">健診プラス - 労災二次健診オンラインシステム</a>
+                            <a href="/kenshin.html" className="hover:text-white transition-colors">健診プラス - 労災保険の二次健康診断</a>
                             {/* 健康パスポート（オンライン診療）・骨髄由来エクソソーム治療・医療ダイエットは休止中のため非表示（2026-07-06） */}
                         </div>
                     </div>
 
                     <div className="space-y-4">
-                        <h4 className="text-lg font-bold text-blue-400 mb-6">IT関連事業</h4>
+                        <h4 className="text-lg font-bold text-blue-400 mb-6">AI事業</h4>
                         <div className="flex flex-col gap-3 text-sm text-zinc-400">
-                            <a href="/services/ai-burger" className="hover:text-white transition-colors">AIバーガー - AI受注開発サービス</a>
-                            {/* NFCts・かざす写真館は谷口松雄堂側へ移管済み（2026-07-04）のため自社IT事業欄から除外（2026-07-06） */}
+                            <a href="/ai.html" className="hover:text-white transition-colors">AI導入支援・システム開発・AI秘書システム</a>
+                            {/* 2026-12-10 社長決定（秘書#5320）: 事業の見せ方は TOP（public/index.html）と同じ。NFC・QR活用企画は「その他の事業」へ */}
                         </div>
                     </div>
 
                     <div className="space-y-4">
-                        <h4 className="text-lg font-bold text-blue-400 mb-6">メディア事業</h4>
+                        <h4 className="text-lg font-bold text-blue-400 mb-6">その他の事業</h4>
+                        <div className="flex flex-col gap-3 text-sm text-zinc-400">
+                            <a href="/nfc" className="hover:text-white transition-colors">NFC・QR活用企画</a>
+                            <a href="https://ikisatsu.ronshoal.com/" target="_blank" rel="noopener noreferrer" className="hover:text-white transition-colors">イキサツ</a>
+                            <a href="https://www.youtube.com/channel/UCSQU8xJGb8f_nQiT_uVwu1A" target="_blank" rel="noopener noreferrer" className="hover:text-white transition-colors">LOOP LAB（YouTube）</a>
+                        </div>
+                    </div>
+
+                    <div className="space-y-4">
+                        <h4 className="text-lg font-bold text-blue-400 mb-6">運営サイト</h4>
                         <div className="flex flex-col gap-3 text-sm text-zinc-400">
                             <a href="/pickleball/" className="hover:text-white transition-colors">I LOVE PICKLEBALL - ピックルボール総合情報</a>
                             <a href="/pickleball/articles" className="hover:text-white transition-colors pl-4">・記事・ニュース</a>
@@ -44,7 +53,7 @@ export const Footer = () => {
                 </div>
 
                 <div className="pt-8 border-t border-white/10 text-center text-sm text-zinc-600">
-                    ©️2021 Ronshoal.llc | Good Small Company
+                    © 2026 Ronshoal LLC
                 </div>
             </div>
         </footer>

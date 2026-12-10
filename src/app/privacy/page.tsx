@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { siteOpenGraph } from "@/lib/site-meta";
 import { Footer } from "@/components/ui/Footer";
 import { LegalLayout, Section } from "@/components/legal/LegalLayout";
 
@@ -7,9 +8,10 @@ export const metadata: Metadata = {
     description:
         "ロンショール合同会社が運営するウェブサイトにおける個人情報の取り扱い、Cookie の利用、広告配信・アクセス解析について定めた方針です。",
     alternates: { canonical: "https://www.ronshoal.com/privacy" },
+    openGraph: siteOpenGraph("/privacy", "プライバシーポリシー | ロンショール合同会社", "ロンショール合同会社のウェブサイトにおける個人情報の取り扱いの方針です。"),
 };
 
-const UPDATED = "2026年10月31日";
+const UPDATED = "2026年12月11日";
 
 export default function PrivacyPage() {
     return (
@@ -28,8 +30,8 @@ export default function PrivacyPage() {
                         <dd>瀬島 和樹</dd>
                         <dt className="text-gray-500">連絡先</dt>
                         <dd>
-                            <a className="underline underline-offset-4 hover:opacity-60" href="mailto:sejimakazuki@ronshoal.com">
-                                sejimakazuki@ronshoal.com
+                            <a className="underline underline-offset-4 hover:opacity-60" href="mailto:info@ronshoal.com">
+                                info@ronshoal.com
                             </a>
                         </dd>
                     </dl>
@@ -138,8 +140,8 @@ export default function PrivacyPage() {
                 <Section n="10" title="お問い合わせ">
                     <p>
                         本方針および個人情報の取り扱いに関するお問い合わせは、
-                        <a className="underline underline-offset-4 hover:opacity-60" href="mailto:sejimakazuki@ronshoal.com">
-                            sejimakazuki@ronshoal.com
+                        <a className="underline underline-offset-4 hover:opacity-60" href="mailto:info@ronshoal.com">
+                            info@ronshoal.com
                         </a>
                         までお願いいたします。
                     </p>
