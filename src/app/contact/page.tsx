@@ -70,7 +70,7 @@ export default function ContactPage() {
                 </Section>
             </LegalLayout>
             <Footer analyticsSettings />
-            <Script src="/corporate-analytics.mjs" type="module" strategy="afterInteractive" />
+            <Script src="/corporate-analytics.mjs" type="module" strategy="afterInteractive" crossOrigin="anonymous" />
         </>
     );
 }
