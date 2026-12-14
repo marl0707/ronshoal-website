@@ -155,7 +155,7 @@ export default function PrivacyPage() {
                 </Section>
             </LegalLayout>
             <Footer analyticsSettings />
-            <Script src="/corporate-analytics.mjs" type="module" strategy="afterInteractive" />
+            <Script src="/corporate-analytics.mjs" type="module" strategy="afterInteractive" crossOrigin="anonymous" />
         </>
     );
 }

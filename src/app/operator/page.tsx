@@ -88,7 +88,7 @@ export default function OperatorPage() {
                     </p>
                 </div>
                 <Footer analyticsSettings />
-                <Script src="/corporate-analytics.mjs" type="module" strategy="afterInteractive" />
+                <Script src="/corporate-analytics.mjs" type="module" strategy="afterInteractive" crossOrigin="anonymous" />
             </main>
         </>
     );
