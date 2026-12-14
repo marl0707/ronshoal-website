@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { siteOpenGraph } from "@/lib/site-meta";
+import Script from "next/script";
 import { Footer } from "@/components/ui/Footer";
 import { LegalLayout, Section } from "@/components/legal/LegalLayout";
 
@@ -68,7 +69,8 @@ export default function ContactPage() {
                     </p>
                 </Section>
             </LegalLayout>
-            <Footer />
+            <Footer analyticsSettings />
+            <Script src="/corporate-analytics.mjs" type="module" strategy="afterInteractive" />
         </>
     );
 }

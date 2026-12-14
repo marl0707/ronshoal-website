@@ -1,4 +1,5 @@
-// Corporate static pages only. Never install this module in the shared app layout.
+// Corporate public pages on a fixed allowlist only. Never install this module in the shared app layout;
+// Next.js pages opt in one by one (page-level <Script>), static pages with a module tag.
 export const MEASUREMENT_ID = 'G-K9WBYVZC0N';
 export const CONSENT_KEY = 'ronshoal_corporate_analytics_v1';
 export const COOKIE_PREFIX = 'ronshoal_corp';
@@ -10,6 +11,11 @@ export const ROUTES = Object.freeze({
   '/ai.html': ['/ai.html', 'AI事業 | ロンショール合同会社'],
   '/kenshin': ['/kenshin.html', '健診プラス | ロンショール合同会社'],
   '/kenshin.html': ['/kenshin.html', '健診プラス | ロンショール合同会社'],
+  '/contact': ['/contact', 'お問い合わせ | ロンショール合同会社'],
+  '/privacy': ['/privacy', 'プライバシーポリシー | ロンショール合同会社'],
+  '/operator': ['/operator', '運営者情報｜ロンショール合同会社'],
+  '/nfc': ['/nfc', 'NFC・QR活用企画｜ロンショール合同会社'],
+  '/shoalflow': ['/shoalflow', 'Shoalflow（ショールフロー）— 見込み客の群れを、流れで導く'],
 });
 const runtimes = new WeakMap();
 
@@ -36,6 +42,8 @@ export const CONSENT_CSS = `
 .ronshoal-analytics-settings{display:inline-flex;align-items:center;justify-content:center;min-height:44px;max-width:100%;padding:8px 10px;border:1px solid currentColor;background:transparent;color:#101a2e;font:12px/1.5 system-ui,sans-serif;letter-spacing:normal;cursor:pointer;box-sizing:border-box}
 .ai-foot .ronshoal-analytics-settings{color:#ffffff;}
 .kp2-foot .ronshoal-analytics-settings{color:#101a2e;}
+.footer .ronshoal-analytics-settings{color:#ffffff;margin-left:12px;}
+.site-footer .ronshoal-analytics-settings{color:#f4f1e8;}
 @media(max-width:374px){#ronshoal-analytics-consent{inset:auto 12px 12px;padding:16px}#ronshoal-analytics-consent .rca-actions{gap:8px}}
 `;
 
@@ -154,13 +162,35 @@ export function startCorporateAnalytics(win, loadTag = loadGoogleTag) {
     panel.hidden = choice !== null || !publicContext(win.location);
     doc.body.append(panel);
 
-    const settings = doc.createElement('button');
-    settings.type = 'button'; settings.className = 'ronshoal-analytics-settings';
-    settings.textContent = 'アクセス解析の設定';
-    settings.setAttribute('aria-controls', panel.id);
-    const footer = doc.querySelector('.site-policy-link')?.parentElement || doc.querySelector('footer');
-    if (footer) footer.append(settings);
-    settings.addEventListener('click', () => { panel.hidden = false; panel.focus(); });
+    const openSettings = () => { panel.hidden = false; panel.focus(); };
+    // React footers render their own control: injecting children there would break hydration.
+    // A document listener also covers a control that React re-renders after client-side navigation.
+    const hostControl = doc.querySelector('[data-ronshoal-analytics-settings]');
+    if (hostControl) {
+      hostControl.setAttribute('aria-controls', panel.id);
+      doc.addEventListener('click', (event) => {
+        if (event.target?.closest?.('[data-ronshoal-analytics-settings]')) openSettings();
+      });
+    } else {
+      const settings = doc.createElement('button');
+      settings.type = 'button'; settings.className = 'ronshoal-analytics-settings';
+      settings.textContent = 'アクセス解析の設定';
+      settings.setAttribute('aria-controls', panel.id);
+      settings.addEventListener('click', openSettings);
+      const findFooter = () => doc.querySelector('.site-policy-link')?.parentElement || doc.querySelector('.footer_bottom')
+        || doc.querySelector('.footer-inner') || doc.querySelector('footer');
+      const footer = findFooter();
+      if (footer) footer.append(settings);
+      else if (typeof win.MutationObserver === 'function') {
+        // Client-rendered pages (/nfc) build their footer after this module starts.
+        const observer = new win.MutationObserver(() => {
+          const late = findFooter();
+          if (late) { observer.disconnect(); late.append(settings); }
+        });
+        observer.observe(doc.body, { childList: true, subtree: true });
+        if (typeof win.setTimeout === 'function') win.setTimeout(() => observer.disconnect(), 15000);
+      }
+    }
 
     function choose(value) {
       if (value !== 'granted' && value !== 'denied') return;
