@@ -1,4 +1,5 @@
-export const Footer = () => {
+// analyticsSettings: only on pages that load /corporate-analytics.mjs (the module wires this button).
+export const Footer = ({ analyticsSettings = false }: { analyticsSettings?: boolean } = {}) => {
     return (
         <footer className="bg-zinc-950 text-white py-20">
             <div className="max-w-6xl mx-auto px-6">
@@ -56,6 +57,12 @@ export const Footer = () => {
 
                 <div className="pt-8 border-t border-white/10 text-center text-sm text-zinc-600">
                     © 2026 Ronshoal LLC
+                    {analyticsSettings && (
+                        <button type="button" data-ronshoal-analytics-settings=""
+                            className="ml-4 inline-flex min-h-11 items-center border border-zinc-400 px-3 py-2 text-xs text-zinc-200 hover:text-white">
+                            アクセス解析の設定
+                        </button>
+                    )}
                 </div>
             </div>
         </footer>

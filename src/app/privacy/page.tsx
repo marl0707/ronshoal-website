@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { siteOpenGraph } from "@/lib/site-meta";
+import Script from "next/script";
 import { Footer } from "@/components/ui/Footer";
 import { LegalLayout, Section } from "@/components/legal/LegalLayout";
 
@@ -11,7 +12,7 @@ export const metadata: Metadata = {
     openGraph: siteOpenGraph("/privacy", "プライバシーポリシー | ロンショール合同会社", "ロンショール合同会社のウェブサイトにおける個人情報の取り扱いの方針です。"),
 };
 
-const UPDATED = "2026年12月11日";
+const UPDATED = "2026年12月15日";
 
 export default function PrivacyPage() {
     return (
@@ -104,7 +105,7 @@ export default function PrivacyPage() {
 
                 <Section n="6.1" title="公式HPのアクセス解析の選択">
                     <p>
-                        公式HPの会社トップ・AI事業・健診プラス紹介の3ページでは、利用者が許可した場合にGoogle Analyticsを読み込みます。
+                        公式HPの会社トップ・AI事業・健診プラス紹介・お問い合わせ・プライバシーポリシー・運営者情報・NFC・QR活用企画・Shoalflow紹介の各ページでは、利用者が許可した場合にGoogle Analyticsを読み込みます。
                         選択は、各ページのフッターにある「アクセス解析の設定」から変更できます。許可しなくてもページをご利用いただけます。
                     </p>
                     <p>
@@ -153,7 +154,8 @@ export default function PrivacyPage() {
                     </p>
                 </Section>
             </LegalLayout>
-            <Footer />
+            <Footer analyticsSettings />
+            <Script src="/corporate-analytics.mjs" type="module" strategy="afterInteractive" />
         </>
     );
 }

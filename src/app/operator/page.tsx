@@ -1,5 +1,6 @@
 import type { Metadata } from 'next';
 import { siteOpenGraph } from '@/lib/site-meta';
+import Script from 'next/script';
 import { Footer } from '@/components/ui/Footer';
 
 // 運営者情報。2026-09-02 新設。
@@ -86,7 +87,8 @@ export default function OperatorPage() {
                         に記載しています。
                     </p>
                 </div>
-                <Footer />
+                <Footer analyticsSettings />
+                <Script src="/corporate-analytics.mjs" type="module" strategy="afterInteractive" />
             </main>
         </>
     );

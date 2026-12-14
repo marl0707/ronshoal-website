@@ -45,7 +45,7 @@ function environment({ href = 'https://www.ronshoal.com/', choice = null, storag
 }
 const settle = () => new Promise(resolve => setImmediate(resolve));
 
-test('six exact corporate routes collect one manual pageview after prior consent only', async () => {
+test('each exact corporate route collects one manual pageview after prior consent only', async () => {
   for (const path of Object.keys(ROUTES)) {
     const e = environment({ href: 'https://www.ronshoal.com' + path, choice: 'granted' });
     const controller = startCorporateAnalytics(e.win, e.loadTag); await settle();
@@ -65,7 +65,9 @@ test('unselected, denied, malformed and unavailable storage never load the Googl
 
 test('query, UTM, fragment, bare delimiters, private routes and alternate hosts remain outside the network scope even with stored consent', async () => {
   const rejected = ['/?email=SYNTHETIC_PRIVATE_CANARY', '/?utm_source=qa', '/?', '/#', '/#contact', '/ai.html?code=SYNTHETIC_PRIVATE_CANARY',
-    '/auth/v1/verify', '/secret', '/personal/index.html', '/pickleball', '/malaysia/ja', '/operator', '/contact', '/privacy', '/ai-team', '/ai-extra', '/ai/', '/services/kenshin-plus'];
+    '/auth/v1/verify', '/secret', '/personal/index.html', '/pickleball', '/malaysia/ja', '/ai-team', '/ai-extra', '/ai/', '/services/kenshin-plus',
+    '/contact/', '/privacy/', '/nfc/', '/shoalflow/', '/shoalflow/privacy', '/shoalflow/data-deletion', '/shoalflow/icon.html',
+    '/contact?name=SYNTHETIC_PRIVATE_CANARY', '/ikisatsu/terms', '/kenshinplus', '/kenshinplus/login'];
   for (const href of [...rejected.map(path => 'https://www.ronshoal.com' + path), 'http://www.ronshoal.com/', 'https://ronshoal.com/', 'https://preview.example.test/', 'https://user:pass@www.ronshoal.com/']) {
     const e = environment({ href, choice: 'granted' }); assert.equal(publicContext(e.win.location), null);
     const c = startCorporateAnalytics(e.win, e.loadTag); await settle(); assert.equal(e.loads, 0); assert.equal(e.events().length, 0);
@@ -174,9 +176,11 @@ test('footer settings explicitly meet 4.5:1 on each actual host theme instead of
     ['index','foot','.ronshoal-analytics-settings','#f7f7f2'],
     ['ai','ai-foot','.ai-foot .ronshoal-analytics-settings','#0b1630'],
     ['kenshin','kp2-foot','.kp2-foot .ronshoal-analytics-settings','#f5f4ee'],
+    ['nfc/index',null,'.footer .ronshoal-analytics-settings','#1c2b36'],
+    [null,null,'.site-footer .ronshoal-analytics-settings','#0b1620'],
   ]) {
-    const text = readFileSync(new URL('../public/' + file + '.html', import.meta.url), 'utf8');
-    assert.ok(text.includes('<footer class="' + footer + '"'));
+    // /nfc renders its footer client-side; /shoalflow is served from the shoalflow-site repo.
+    if (footer) assert.ok(readFileSync(new URL('../public/' + file + '.html', import.meta.url), 'utf8').includes('<footer class="' + footer + '"'));
     const rule = CONSENT_CSS.split('\n').find(line => line.startsWith(selector + '{'));
     assert.ok(rule, 'Explicit host-theme rule required');
     const foreground = rule.match(/(?:^|[;{])color:(#[0-9a-f]{6})(?:[;}])/i)?.[1];
@@ -191,9 +195,40 @@ test('public documents register this module once; the shared app layout remains 
     const text = readFileSync(new URL('../public/' + name + '.html', import.meta.url), 'utf8');
     assert.equal((text.match(/type="module" src="\/corporate-analytics\.mjs"/g) || []).length, 1);
   }
+  const nfc = readFileSync(new URL('../public/nfc/index.html', import.meta.url), 'utf8');
+  assert.equal((nfc.match(/type="module" src="\/corporate-analytics\.mjs"/g) || []).length, 1);
+  for (const page of ['contact','privacy','operator']) {
+    const text = readFileSync(new URL('../src/app/' + page + '/page.tsx', import.meta.url), 'utf8');
+    assert.equal((text.match(/src="\/corporate-analytics\.mjs"/g) || []).length, 1);
+    assert.equal((text.match(/<Footer analyticsSettings \/>/g) || []).length, 1);
+  }
   const layout = readFileSync(new URL('../src/app/layout.tsx', import.meta.url), 'utf8'); assert.equal(layout.includes('corporate-analytics'), false);
   const pkg = JSON.parse(readFileSync(new URL('../package.json', import.meta.url), 'utf8'));
   assert.equal(pkg.scripts['check:corporate-analytics'], 'node --test ops/corporate-analytics.test.mjs');
   assert.ok(pkg.scripts.build.includes('npm run check:corporate-analytics && next build'));
   for (const gate of ['check:danang','check:auth-relay','check:fiction-link']) assert.ok(pkg.scripts.build.includes('npm run ' + gate));
+});
+
+test('a host-rendered settings control is wired without injecting into the host footer', async () => {
+  const e = environment({ href: 'https://www.ronshoal.com/contact' });
+  const control = e.doc.createElement('button'); const original = e.doc.querySelector.bind(e.doc);
+  e.doc.querySelector = selector => selector === '[data-ronshoal-analytics-settings]' ? control : original(selector);
+  const c = startCorporateAnalytics(e.win, e.loadTag); await settle();
+  assert.ok(c); assert.equal(e.doc.footer.children.length, 1);
+  const panel = e.doc.body.children.find(node => node.id === 'ronshoal-analytics-consent');
+  assert.equal(control.getAttribute('aria-controls'), panel.id);
+  const inside = { closest: selector => selector === '[data-ronshoal-analytics-settings]' ? control : null };
+  panel.hidden = true; e.doc.emit('click', { target: inside }); assert.equal(panel.hidden, false); assert.equal(e.doc.focused, panel);
+  panel.hidden = true; e.doc.emit('click', { target: { closest: () => null } }); assert.equal(panel.hidden, true);
+});
+
+test('a client-rendered footer receives the settings control once it appears', async () => {
+  const e = environment({ href: 'https://www.ronshoal.com/nfc' });
+  let ready = false, notify = null, disconnected = false; const original = e.doc.querySelector.bind(e.doc);
+  e.doc.querySelector = selector => ready ? original(selector) : null;
+  e.win.MutationObserver = class { constructor(callback) { notify = callback; } observe() {} disconnect() { disconnected = true; } };
+  startCorporateAnalytics(e.win, e.loadTag); await settle();
+  assert.equal(e.doc.footer.children.length, 1);
+  ready = true; notify();
+  assert.equal(e.doc.footer.children.length, 2); assert.equal(disconnected, true);
 });
