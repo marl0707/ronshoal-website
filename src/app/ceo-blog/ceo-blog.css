@@ -1,0 +1,77 @@
+/* 代表ブログ（/ceo-blog）— 個人ページ（public/personal）の和紙白×墨に合わせる。2026-12-14 秘書#5951 */
+.cb {
+  --cb-paper: #f4f1ea;
+  --cb-sumi: #1c1b1a;
+  --cb-mut: #6e695f;
+  --cb-line: rgba(28, 27, 26, 0.16);
+  min-height: 100vh;
+  background: var(--cb-paper);
+  color: var(--cb-sumi);
+  font-family: var(--cb-sans), "Hiragino Kaku Gothic ProN", sans-serif;
+  line-height: 2;
+  display: flex;
+  flex-direction: column;
+}
+.cb a { color: inherit; }
+
+.cb-head {
+  display: flex; justify-content: space-between; align-items: center; gap: 16px;
+  padding: 24px 32px; border-bottom: 1px solid var(--cb-line);
+}
+.cb-head-name { font-weight: 700; letter-spacing: 0.2em; text-decoration: none; font-size: 15px; }
+.cb-head-name span { color: var(--cb-mut); font-weight: 500; margin-left: 4px; }
+.cb-head-nav { display: flex; gap: 20px; font-size: 13px; }
+.cb-head-nav a { text-decoration: none; color: var(--cb-mut); }
+.cb-head-nav a:hover { color: var(--cb-sumi); }
+
+.cb-main { flex: 1; width: 100%; max-width: 720px; margin: 0 auto; padding: 64px 24px 96px; }
+
+.cb-hero { margin-bottom: 48px; }
+.cb-eyebrow { font-size: 12px; letter-spacing: 0.3em; color: var(--cb-mut); }
+.cb-title { font-family: var(--cb-serif), "Hiragino Mincho ProN", serif; font-size: clamp(32px, 6vw, 48px); font-weight: 700; line-height: 1.4; margin: 8px 0 16px; }
+.cb-lead { color: var(--cb-mut); font-size: 15px; }
+.cb-empty { color: var(--cb-mut); border-top: 1px solid var(--cb-line); padding-top: 32px; }
+
+.cb-list { list-style: none; padding: 0; margin: 0; border-top: 1px solid var(--cb-line); }
+.cb-list li { border-bottom: 1px solid var(--cb-line); }
+.cb-card { display: block; padding: 28px 0; text-decoration: none; }
+.cb-card time { font-size: 13px; color: var(--cb-mut); letter-spacing: 0.05em; }
+.cb-card h2 { font-family: var(--cb-serif), "Hiragino Mincho ProN", serif; font-size: 22px; font-weight: 700; line-height: 1.6; margin: 4px 0 8px; }
+.cb-card p { color: var(--cb-mut); font-size: 14px; line-height: 1.9; }
+.cb-more { display: inline-block; margin-top: 8px; font-size: 13px; }
+.cb-card:hover h2 { text-decoration: underline; text-underline-offset: 6px; text-decoration-thickness: 1px; }
+
+.cb-article-head { margin-bottom: 48px; padding-bottom: 32px; border-bottom: 1px solid var(--cb-line); }
+.cb-article-head time { font-size: 13px; color: var(--cb-mut); }
+.cb-article-head h1 { font-family: var(--cb-serif), "Hiragino Mincho ProN", serif; font-size: clamp(26px, 5vw, 36px); font-weight: 700; line-height: 1.5; margin: 8px 0 12px; word-break: auto-phrase; }
+.cb-byline { font-size: 14px; color: var(--cb-mut); }
+
+.cb-body { font-size: 16px; line-height: 2.1; overflow-wrap: anywhere; }
+.cb-body p { margin: 0 0 1.8em; }
+.cb-body h2 { font-family: var(--cb-serif), "Hiragino Mincho ProN", serif; font-size: 22px; font-weight: 700; line-height: 1.6; margin: 2.4em 0 1em; }
+.cb-body h3 { font-size: 18px; font-weight: 700; margin: 2em 0 0.8em; }
+.cb-body ul { margin: 0 0 1.8em; padding-left: 1.4em; list-style: disc; }
+.cb-body blockquote { margin: 0 0 1.8em; padding: 4px 0 4px 20px; border-left: 2px solid var(--cb-sumi); color: var(--cb-mut); }
+.cb-body blockquote p { margin: 0; }
+.cb-body a { text-decoration: underline; text-underline-offset: 4px; }
+.cb-back { margin-top: 64px; padding-top: 24px; border-top: 1px solid var(--cb-line); font-size: 14px; }
+.cb-back a { text-decoration: none; }
+
+.cb-foot {
+  display: flex; justify-content: space-between; flex-wrap: wrap; gap: 12px;
+  padding: 24px 32px; border-top: 1px solid var(--cb-line); font-size: 12px; color: var(--cb-mut);
+}
+.cb-foot nav { display: flex; gap: 20px; }
+.cb-foot a { text-decoration: none; }
+
+@media (max-width: 640px) {
+  .cb-head { padding: 18px 20px; }
+  .cb-head-nav { gap: 14px; font-size: 12px; }
+  .cb-main { padding: 40px 20px 72px; }
+  .cb-body { font-size: 15.5px; }
+  .cb-foot { padding: 20px; }
+}
+
+.cb-body .cb-figure { margin: 2.2em 0; }
+.cb-body .cb-figure img { display: block; width: 100%; height: auto; border: 1px solid var(--cb-line, rgba(28,27,26,0.16)); }
+.cb-body .cb-figure figcaption { margin-top: 0.6em; font-size: 0.85rem; color: var(--cb-mut, #6e695f); text-align: center; }
