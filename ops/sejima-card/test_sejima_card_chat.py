@@ -126,3 +126,25 @@ class CardTests(unittest.IsolatedAsyncioTestCase):
 
 
 if __name__ == "__main__": unittest.main()
+
+
+class CardChatLogTest(unittest.TestCase):
+    def test_contact_details_are_masked_before_saving(self):
+        import sejima_card_chat as card
+        row = card.build_log_row("連絡は taro@example.com か 090-1234-5678、LINE ID: taro_01 へ",
+                                 "了解しました", 200, 1200, "ja", 2)
+        self.assertNotIn("taro@example.com", row["question"])
+        self.assertNotIn("090-1234-5678", row["question"])
+        self.assertNotIn("taro_01", row["question"])
+        self.assertTrue(row["masked"])
+        self.assertEqual(row["outcome"], "answered")
+        self.assertEqual(row["language"], "ja")
+        self.assertEqual(row["history_len"], 2)
+        self.assertNotIn("ip", row)
+
+    def test_failed_reply_is_saved_as_error(self):
+        import sejima_card_chat as card
+        row = card.build_log_row("こんにちは", None, 503, 10, "en", 0)
+        self.assertEqual(row["outcome"], "error")
+        self.assertIsNone(row["answer"])
+        self.assertFalse(row["masked"])
