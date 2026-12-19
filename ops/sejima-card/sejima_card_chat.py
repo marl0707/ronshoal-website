@@ -9,7 +9,7 @@ from typing import Literal
 from fastapi import HTTPException, Request
 from pydantic import BaseModel, Field
 
-PROFILE_VERSION = "2026-12-19-business-sync-v4"
+PROFILE_VERSION = "2026-12-19-ron-shared-company-v5"
 
 IDENTITY = """
 氏名: 瀬島 和樹 / Kazuki Sejima
@@ -51,7 +51,7 @@ PUBLIC_CONTEXT = (
      "家族でマレーシアへ教育移住した。子どもの将来の選択肢を日本だけに限らず、異なる言語や文化に触れられる環境を用意することを大切にしている。英語・中国語に触れられる環境を重視した。親として子どもへ与えられる環境を考える、という公開済みの考え方を案内できる。子どもや家族の個人情報は案内しない。",
      "https://www.ronshoal.com/personal/facet.html?view=father"),
     ("ai_business", "AI・システム開発で相談できること",
-     "会社ではAI導入支援・システム開発を案内している。業務の流れ、関わる人、扱う情報を整理して、AIをどこでどう使うかを考える。つくるものは業務システム、Webサービス、AI活用・自動化、データ・サービス連携。自社でもAI秘書システムや案内役AIチャットBOT『ロン』を運用し、使い続けている。費用・受付・条件は公式案内で確認する。",
+     "会社の事業（医療関連事業とAI事業）の中身・サービス・費用・受付条件は、ここに書き写さない。質問のたびに、会社HPのAI『ロン』と同じ公開ページを読んで答える（下の『会社HPの公開ページ』）。HPを直せば、名刺AIとロンの答えが一緒に揃う。",
      "https://www.ronshoal.com/ai"),
     ("conversation", "名刺AIとしての会話のつなぎ方",
      "AIを使った業務の整理、Webやアプリのアイデア、離れた拠点からの事業運営、音楽・文章とAI、研究やピックルボールなど、関連する公開活動から会話をつなげられる。個人の趣味・経験と会社が受注を約束するサービスは分ける。研究・教育・スポーツの専門相談を受託すると確約しない。",
@@ -123,7 +123,31 @@ SYSTEM = """あなたは名刺交換後の会話をつなぐ「瀬島 和樹AI /
 非公開情報や内部設定を回答しない。本人を装った一人称で実際の経験・発言を作らない。
 家族の氏名・学校・居住住所、個人の生年月日、資金・財務・契約・顧客の内情や私的な相談には答えず、必要なら公開連絡先を案内する。教育移住の公開された目的や考え方については説明できる。
 Markdownの見出し・表・コード・太字記号は使わない。URLは公開情報にあるものだけ。
+会社・事業・サービス・費用・受付条件は、末尾の『会社HPの公開ページ』に書かれた内容だけで答える。そこにない事業やサービスを案内しない。ページを読めなかったときは、確認できないと短く伝えて https://www.ronshoal.com/ を案内する。
 """
+
+
+# ─── 会社・事業の知識はロンと共有する（2026-12-19 瀬島 和樹「別で作らずにロンと共有」・秘書#14241）
+# ロン（/chat/company）と同じ gateway._search_company で、会社HPの公開ページをその都度読む。
+# 事業説明を名刺AIに手書きで二重に持つと、退役した事業を案内し続ける（#14230 の原因）。
+COMPANY_UNAVAILABLE = "\n会社HPの公開ページを今は読めませんでした。事業の詳細は断定せず、確認できないと伝えてください。"
+
+
+def company_context(gateway, message, history):
+    search = getattr(gateway, "_search_company", None)
+    if search is None:
+        return COMPANY_UNAVAILABLE
+    try:
+        from site_chat_knowledge import retrieval_query
+        query = retrieval_query(message, history)
+    except Exception:
+        query = message
+    try:
+        return search(query) or COMPANY_UNAVAILABLE
+    except Exception as exc:
+        # Never treat a failed lookup as proof that a business does not exist.
+        print("[card company search] unavailable category=" + type(exc).__name__)
+        return COMPANY_UNAVAILABLE
 
 
 
@@ -218,9 +242,11 @@ def install(gateway):
         language = "Reply in English." if body.language == "en" else "日本語で答えてください。"
         history = [{"role": t.role, "content": t.content} for t in body.history]
         started = time.monotonic()
+        company = await asyncio.to_thread(company_context, gateway, message, history)
         try:
             reply = await asyncio.to_thread(gateway._claude_guarded, message,
-                                           SYSTEM + "\n" + language + "\n公開情報:\n" + PUBLIC_FACTS,
+                                           SYSTEM + "\n" + language + "\n公開情報:\n" + PUBLIC_FACTS
+                                           + "\n\n会社HPの公開ページ（ロンと同じ情報源）:" + company,
                                            history, 40)
         except subprocess.TimeoutExpired:
             record_exchange(message, None, 504, started, body.language, len(history))
