@@ -1,6 +1,9 @@
 """Public business-card persona. No private knowledge, tools, or outbound actions."""
 import asyncio
+import re
 import subprocess
+import threading
+import time
 from typing import Literal
 
 from fastapi import HTTPException, Request
@@ -123,6 +126,73 @@ Markdownの見出し・表・コード・太字記号は使わない。URLは公
 """
 
 
+
+# ─── 質問と答えの記録（2026-12-19 瀬島 和樹「いつどのような質問をされたか、答えはどのように返したか記録する」・秘書#14230）
+# 保存先: 共有DB cockpit.card_ai_chat_log（表定義 ops/sejima-card/card_ai_chat_log_schema.sql）。
+# IP・端末・利用者番号は持たない。メール・電話・LINE ID・住所は保存前に伏せ字にする。
+# 記録の失敗で会話を止めない（別スレッドで書き、例外は種類だけ1行出す）。
+LOG_MASK = "［伏せ字］"
+_LOG_MASKS = [
+    re.compile(r"[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}"),
+    re.compile(r"(?:\+\d{1,3}[-\s]?|0)\d{1,4}[-\s(（]?\d{1,4}[-\s)）]?\d{3,4}(?!\d)"),
+    re.compile(r"(?i)(?:line\s*(?:id)?|ライン\s*(?:id|ＩＤ))\s*[:：は]?\s*@?[A-Za-z0-9._-]{3,}"),
+    re.compile(r"〒?\s?\d{3}-\d{4}"),
+    re.compile(r"\d+\s*丁目\s*\d+(?:\s*番地?\s*\d*(?:\s*号)?)?"),
+    re.compile(r"(?<=[市区町村丁目])\s*\d{1,4}[-−ー]\d{1,4}(?:[-−ー]\d{1,4})?"),
+]
+
+
+def mask_for_log(text):
+    if not text:
+        return "", False
+    out = text
+    for pattern in _LOG_MASKS:
+        out = pattern.sub(LOG_MASK, out)
+    return out, out != text
+
+
+def build_log_row(question, answer, http_status, latency_ms, language, history_len):
+    q, masked_q = mask_for_log(question[:1000])
+    a, masked_a = mask_for_log((answer or "")[:6000])
+    return {
+        "language": language,
+        "question": q,
+        "answer": a or None,
+        "outcome": "answered" if http_status == 200 and answer else "error",
+        "http_status": http_status,
+        "latency_ms": latency_ms,
+        "history_len": history_len,
+        "masked": masked_q or masked_a,
+    }
+
+
+def _insert_log(row):
+    try:
+        from ronshoal_chat_server import _conn
+        conn = _conn("shared")
+        try:
+            with conn, conn.cursor() as cur:
+                cur.execute(
+                    """insert into cockpit.card_ai_chat_log
+                       (language, question, answer, outcome, http_status, latency_ms, history_len, masked)
+                       values (%(language)s, %(question)s, %(answer)s, %(outcome)s, %(http_status)s,
+                               %(latency_ms)s, %(history_len)s, %(masked)s)""", row)
+        finally:
+            conn.close()
+    except Exception as error:
+        print(f"[card chat log] insert failed category={type(error).__name__}")
+
+
+def record_exchange(question, answer, http_status, started, language, history_len):
+    try:
+        row = build_log_row(question, answer, http_status, int((time.monotonic() - started) * 1000),
+                            language, history_len)
+    except Exception as error:
+        print(f"[card chat log] build failed category={type(error).__name__}")
+        return
+    threading.Thread(target=_insert_log, args=(row,), daemon=True).start()
+
+
 class Turn(BaseModel):
     role: Literal["user", "assistant"]
     content: str = Field(min_length=1, max_length=1000)
@@ -147,16 +217,22 @@ def install(gateway):
             raise HTTPException(400, "question_required")
         language = "Reply in English." if body.language == "en" else "日本語で答えてください。"
         history = [{"role": t.role, "content": t.content} for t in body.history]
+        started = time.monotonic()
         try:
             reply = await asyncio.to_thread(gateway._claude_guarded, message,
                                            SYSTEM + "\n" + language + "\n公開情報:\n" + PUBLIC_FACTS,
                                            history, 40)
         except subprocess.TimeoutExpired:
+            record_exchange(message, None, 504, started, body.language, len(history))
             raise HTTPException(504, "temporarily_unavailable") from None
         except Exception:
             # Do not leak provider errors, private context, or question text.
+            record_exchange(message, None, 503, started, body.language, len(history))
             raise HTTPException(503, "temporarily_unavailable") from None
         if not isinstance(reply, str) or not reply.strip():
+            record_exchange(message, None, 502, started, body.language, len(history))
             raise HTTPException(502, "empty_reply")
         # The public name is a factual field; preserve its approved spacing.
-        return {"reply": reply.strip().replace("瀬島和樹", "瀬島 和樹")[:2000]}
+        answer = reply.strip().replace("瀬島和樹", "瀬島 和樹")[:2000]
+        record_exchange(message, answer, 200, started, body.language, len(history))
+        return {"reply": answer}

@@ -12,7 +12,7 @@ export const metadata: Metadata = {
     openGraph: siteOpenGraph("/privacy", "プライバシーポリシー | ロンショール合同会社", "ロンショール合同会社のウェブサイトにおける個人情報の取り扱いの方針です。"),
 };
 
-const UPDATED = "2026年12月15日";
+const UPDATED = "2026年12月19日";
 
 export default function PrivacyPage() {
     return (
@@ -44,6 +44,7 @@ export default function PrivacyPage() {
                         <li>お問い合わせの際にご入力いただくお名前・メールアドレス・お問い合わせ内容</li>
                         <li>本サイトの閲覧履歴、閲覧環境（ブラウザの種類、参照元、端末の種別、IPアドレス等）</li>
                         <li>Cookie およびこれに類する技術によって生成される識別子</li>
+                        <li>AIとの会話機能（名刺ページの瀬島 和樹AI 等）でご入力いただく質問と、AIの回答（IPアドレスは保存せず、メールアドレス・電話番号等は伏せ字にして保存します）</li>
                     </ul>
                     <p>
                         当社は、思想・信条や病歴などの要配慮個人情報を、本サイトを通じて取得することはありません。
