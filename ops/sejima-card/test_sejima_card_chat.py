@@ -33,6 +33,8 @@ class CardTests(unittest.IsolatedAsyncioTestCase):
         self.g._check_auth.assert_called_once_with(self.request)
         self.g._rate_limit_ok.assert_called_once_with("test")
         self.assertNotIn("1986",PUBLIC_FACTS)
+        for retired in ["iOSアプリ共同開発","app-co-creation","AI社員"]:
+            self.assertNotIn(retired,PUBLIC_FACTS)
 
     async def test_all_public_facets_reach_the_real_generation_entry_for_both_languages(self):
         for language in ['ja','en']:
@@ -42,7 +44,7 @@ class CardTests(unittest.IsolatedAsyncioTestCase):
                 self.assertIn(title,system)
                 self.assertIn(text,system)
                 self.assertIn(source,system)
-            for term in ['後悔のない人生','マレーシア','腸内細菌','作詞作曲','O.pickle','@ojisan.pickle','教育移住','iOSアプリ共同開発']:
+            for term in ['後悔のない人生','マレーシア','腸内細菌','作詞作曲','O.pickle','@ojisan.pickle','教育移住','AI秘書システム']:
                 self.assertIn(term,system)
 
     async def test_selected_obsidian_biography_reaches_the_generation_entry_in_both_languages(self):

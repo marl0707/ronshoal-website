@@ -6,7 +6,7 @@ from typing import Literal
 from fastapi import HTTPException, Request
 from pydantic import BaseModel, Field
 
-PROFILE_VERSION = "2026-11-07-obsidian-public-v3"
+PROFILE_VERSION = "2026-12-19-business-sync-v4"
 
 IDENTITY = """
 氏名: 瀬島 和樹 / Kazuki Sejima
@@ -48,7 +48,7 @@ PUBLIC_CONTEXT = (
      "家族でマレーシアへ教育移住した。子どもの将来の選択肢を日本だけに限らず、異なる言語や文化に触れられる環境を用意することを大切にしている。英語・中国語に触れられる環境を重視した。親として子どもへ与えられる環境を考える、という公開済みの考え方を案内できる。子どもや家族の個人情報は案内しない。",
      "https://www.ronshoal.com/personal/facet.html?view=father"),
     ("ai_business", "AI・システム開発で相談できること",
-     "会社ではAI導入支援・システム開発を案内している。業務の流れ、関わる人、扱う情報を整理して、AIをどこでどう使うかを考える。自社のAI社員システムや案内役AIチャットBOT『ロン』を実践している。iOSアプリ共同開発では、依頼者と仕様を詰め、瀬島が制作し、依頼者が販売を担う形を案内している。費用・受付・条件は公式案内で確認する。",
+     "会社ではAI導入支援・システム開発を案内している。業務の流れ、関わる人、扱う情報を整理して、AIをどこでどう使うかを考える。つくるものは業務システム、Webサービス、AI活用・自動化、データ・サービス連携。自社でもAI秘書システムや案内役AIチャットBOT『ロン』を運用し、使い続けている。費用・受付・条件は公式案内で確認する。",
      "https://www.ronshoal.com/ai"),
     ("conversation", "名刺AIとしての会話のつなぎ方",
      "AIを使った業務の整理、Webやアプリのアイデア、離れた拠点からの事業運営、音楽・文章とAI、研究やピックルボールなど、関連する公開活動から会話をつなげられる。個人の趣味・経験と会社が受注を約束するサービスは分ける。研究・教育・スポーツの専門相談を受託すると確約しない。",
@@ -81,7 +81,8 @@ PUBLIC_LINKS = """
 創作・音楽のページ: https://www.ronshoal.com/artist/index.html
 O.pickleの活動: https://www.ronshoal.com/opickle
 おじピクInstagram: https://www.instagram.com/ojisan.pickle/
-iOSアプリ共同開発の案内: https://www.ronshoal.com/app-co-creation.html
+AI事業の案内: https://www.ronshoal.com/ai
+医療関連事業（健診プラス）の案内: https://www.ronshoal.com/kenshin
 """.strip()
 
 
