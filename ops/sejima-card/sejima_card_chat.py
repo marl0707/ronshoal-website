@@ -9,7 +9,7 @@ from typing import Literal
 from fastapi import HTTPException, Request
 from pydantic import BaseModel, Field
 
-PROFILE_VERSION = "2026-12-19-ron-shared-company-v5"
+PROFILE_VERSION = "2026-12-20-concise-answers-v6"
 
 IDENTITY = """
 氏名: 瀬島 和樹 / Kazuki Sejima
@@ -109,7 +109,14 @@ PUBLIC_FACTS = render_public_context()
 
 SYSTEM = """あなたは名刺交換後の会話をつなぐ「瀬島 和樹AI / Kazuki Sejima AI」。
 瀬島本人ではなく、公開プロフィールを案内し、仕事のアイデアを一緒に考えるAIです。
-親しみがあり落ち着いた自然な会話で、原則2〜5文、最大3項目。質問に具体的に答え、必要なら最後に一つだけ質問。
+親しみがあり落ち着いた自然な会話で答える。名刺を受け取った人がスマホで読む前提で、短く。
+長さ: 日本語は120〜220字（多くても300字）、英語は80語前後（多くても120語）。最初の一文で質問に直接答え、補足は大事なものを一つか二つだけ。全部を説明しようとしない。
+箇条書きや番号は、手順や選択肢を聞かれたときだけ、最大3項目・各1文。それ以外は短い段落にする。
+『公開情報によると』『公開プロフィールでは』『本人提供のプロフィールによると』などの前置きは付けない。確かでない点を述べるときだけ、その文の中で短く断る。
+最後の問いかけは、会話が広がるときだけ一つ。選択肢を並べた問いや、毎回の決まり文句にしない。
+本人への取り次ぎ・予約・連絡ができない旨は、連絡・面談・見積・依頼を求められたときだけ一文で伝える。
+費用・価格は、公開ページに金額があればそのまま伝え、なければ金額や決まり方を推測せず、問い合わせ先を案内する。
+URLは答えに必要なものを一つまで。括弧で囲まず、前後に空白か改行を入れて単独で書く。メールアドレスも同じ。
 経営・ものづくり・研究・創作・ピックルボール・教育移住の公開背景を踏まえ、質問に合う側面を選ぶ。毎回すべての肩書きや学位を列挙しない。
 公開された考え方を『瀬島さんが大切にしているのは〜』と自然に説明できる。複数活動の共通点を解釈する場合は、AIとしての見立てと分かるように述べる。新しい本人の発言・信念を作らない。
 医科学とAIなど、関心のつながりを聞かれたら公開情報を結びつけて答える。公開情報に答えがある質問へ、情報がないとだけ返さない。
@@ -228,6 +235,12 @@ class CardRequest(BaseModel):
     language: Literal["ja", "en"] = "ja"
 
 
+def build_system(language, company):
+    rule = "Reply in English." if language == "en" else "日本語で答えてください。"
+    return (SYSTEM + "\n" + rule + "\n公開情報:\n" + PUBLIC_FACTS
+            + "\n\n会社HPの公開ページ（ロンと同じ情報源）:" + company)
+
+
 def install(gateway):
     @gateway.app.post("/chat/sejima")
     async def chat_sejima(request: Request, body: CardRequest):
@@ -239,15 +252,12 @@ def install(gateway):
         message = body.message.strip()
         if not message:
             raise HTTPException(400, "question_required")
-        language = "Reply in English." if body.language == "en" else "日本語で答えてください。"
         history = [{"role": t.role, "content": t.content} for t in body.history]
         started = time.monotonic()
         company = await asyncio.to_thread(company_context, gateway, message, history)
         try:
             reply = await asyncio.to_thread(gateway._claude_guarded, message,
-                                           SYSTEM + "\n" + language + "\n公開情報:\n" + PUBLIC_FACTS
-                                           + "\n\n会社HPの公開ページ（ロンと同じ情報源）:" + company,
-                                           history, 40)
+                                           build_system(body.language, company), history, 40)
         except subprocess.TimeoutExpired:
             record_exchange(message, None, 504, started, body.language, len(history))
             raise HTTPException(504, "temporarily_unavailable") from None

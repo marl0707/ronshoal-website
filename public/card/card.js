@@ -24,10 +24,24 @@
     const url = new URL(location.href); url.searchParams.set('lang',lang); window.history.replaceState(null,'',url);
   }
   document.querySelectorAll('[data-lang]').forEach(el => el.addEventListener('click',() => setLanguage(el.dataset.lang)));
+  // Answers may contain the company's URLs and mail address: show them as links (http/https/mailto only).
+  const LINK=/(https?:\/\/[^\s<>"'「」『』（）()、。，]+)|([A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,})/g;
+  function render(p,text) {
+    p.textContent=''; let last=0;
+    for (const m of text.matchAll(LINK)) {
+      let raw=m[0], trail='';
+      while (/[.,!?:;)\]]$/.test(raw)) { trail=raw.slice(-1)+trail; raw=raw.slice(0,-1); }
+      if (m.index>last) p.append(text.slice(last,m.index));
+      const a=document.createElement('a'); a.textContent=raw;
+      if (m[1]) { a.href=raw; a.target='_blank'; a.rel='noopener noreferrer'; } else { a.href='mailto:'+raw; }
+      p.append(a); if (trail) p.append(trail); last=m.index+m[0].length;
+    }
+    if (last<text.length) p.append(text.slice(last));
+  }
   function message(role,text) {
     const block = document.createElement('div'); block.className = 'message ' + role;
     const label = document.createElement('span'); label.className='speaker'; label.textContent=role==='user' ? copy[language].you : 'KAZUKI SEJIMA AI';
-    const content = document.createElement('p'); content.textContent=text;
+    const content = document.createElement('p'); if (role==='assistant') render(content,text); else content.textContent=text;
     block.append(label,content); $('messages').append(block); $('messages').scrollTop=$('messages').scrollHeight;
     return block;
   }
@@ -42,7 +56,7 @@
       const response=await fetch('/api/sejima',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({question,history:history.slice(-6),language}),signal:controller.signal});
       if(!response.ok) { const error=new Error('unavailable'); error.limited=response.status===429; throw error; }
       const data=await response.json(); if(typeof data.reply!=='string'||!data.reply.trim()) throw new Error('empty');
-      pending.querySelector('p').classList.remove('pending'); pending.querySelector('p').textContent=data.reply;
+      pending.querySelector('p').classList.remove('pending'); render(pending.querySelector('p'),data.reply);
       history.push({role:'user',content:question},{role:'assistant',content:data.reply});
       $('question').value=''; resize(); $('status').textContent=copy[language].sent;
     } catch(error) {

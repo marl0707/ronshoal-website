@@ -76,6 +76,12 @@ class CardTests(unittest.IsolatedAsyncioTestCase):
         system=self.g._claude_guarded.call_args.args[1]
         self.assertIn('読めませんでした',system)
 
+    def test_answers_are_asked_to_be_short_for_phone_reading(self):
+        from sejima_card_chat import SYSTEM
+        for rule in ['120〜220字','80語前後','前置きは付けない','URLは答えに必要なものを一つまで']:
+            self.assertIn(rule,SYSTEM)
+        self.assertNotIn('原則2〜5文',SYSTEM)
+
     def test_missing_or_unapproved_obsidian_source_is_rejected(self):
         with self.assertRaisesRegex(ValueError,'Obsidian context coverage'):
             render_public_context(obsidian_context=APPROVED_OBSIDIAN_CONTEXT[:-1])
