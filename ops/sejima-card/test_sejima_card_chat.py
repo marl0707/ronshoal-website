@@ -14,7 +14,8 @@ class CardTests(unittest.IsolatedAsyncioTestCase):
     def setUp(self):
         self.g = SimpleNamespace(app=FastAPI(), _check_auth=Mock(),
             _rate_limit_ok=Mock(return_value=True), _client_ip=Mock(return_value="test"),
-            _CHAT_MAINTENANCE=False, _claude_guarded=Mock(return_value="A real generated response"))
+            _CHAT_MAINTENANCE=False, _claude_guarded=Mock(return_value="A real generated response"),
+            _search_company=Mock(return_value="\n### ロンショール\nURL: https://www.ronshoal.com/\n内容: COMPANY_PAGE_TEXT"))
         install(self.g)
         self.endpoint = next(r.endpoint for r in self.g.app.routes if r.path == "/chat/sejima")
         self.request = Request({"type": "http", "method": "POST", "path": "/chat/sejima", "headers": []})
@@ -44,7 +45,7 @@ class CardTests(unittest.IsolatedAsyncioTestCase):
                 self.assertIn(title,system)
                 self.assertIn(text,system)
                 self.assertIn(source,system)
-            for term in ['後悔のない人生','マレーシア','腸内細菌','作詞作曲','O.pickle','@ojisan.pickle','教育移住','AI秘書システム']:
+            for term in ['後悔のない人生','マレーシア','腸内細菌','作詞作曲','O.pickle','@ojisan.pickle','教育移住','会社HPのAI『ロン』']:
                 self.assertIn(term,system)
 
     async def test_selected_obsidian_biography_reaches_the_generation_entry_in_both_languages(self):
@@ -57,6 +58,23 @@ class CardTests(unittest.IsolatedAsyncioTestCase):
                 self.assertIn(source,system)
             for term in ['日本イーライリリー','業務委託','社会への貢献','自己実現','料理','武道','好奇心']:
                 self.assertIn(term,system)
+
+    async def test_company_questions_use_the_same_public_pages_as_ron(self):
+        for language in ['ja','en']:
+            await self.ask(language=language)
+            system=self.g._claude_guarded.call_args.args[1]
+            self.assertIn('COMPANY_PAGE_TEXT',system)
+            self.assertIn('会社HPの公開ページ（ロンと同じ情報源）',system)
+        self.g._search_company.assert_called_with('Tell me about Kazuki')
+        for copied in ['業務システム、Webサービス','AI秘書システムや案内役']:
+            self.assertNotIn(copied,PUBLIC_FACTS)
+
+    async def test_company_page_failure_still_answers_without_inventing(self):
+        self.g._search_company.side_effect=OSError('network')
+        reply=await self.ask()
+        self.assertEqual(reply['reply'],'A real generated response')
+        system=self.g._claude_guarded.call_args.args[1]
+        self.assertIn('読めませんでした',system)
 
     def test_missing_or_unapproved_obsidian_source_is_rejected(self):
         with self.assertRaisesRegex(ValueError,'Obsidian context coverage'):
