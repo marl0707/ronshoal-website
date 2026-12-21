@@ -47,6 +47,12 @@ export async function POST(request: NextRequest) {
       })
     : [];
 
+  // 会話番号（画面を開くたびに作る無作為の番号）と何問目か。記録の結び付けだけに使う（秘書#14404）。
+  const conversation = typeof source.conversation === "string" && /^[A-Za-z0-9-]{8,64}$/.test(source.conversation)
+    ? source.conversation : "";
+  const turn = Number.isInteger(source.turn) && (source.turn as number) > 0 && (source.turn as number) <= 1000
+    ? source.turn as number : 0;
+
   const baseUrl = process.env.RONSHOAL_CHAT_BASE_URL;
   const secret = process.env.RONSHOAL_CHAT_SECRET;
   if (!baseUrl || !secret) return json({ error: "temporarily_unavailable" }, 503);
@@ -61,7 +67,7 @@ export async function POST(request: NextRequest) {
         "Content-Type": "application/json",
         "X-Chat-Secret": secret,
       },
-      body: JSON.stringify({ message: question, history, language: source.language === "en" ? "en" : "ja" }),
+      body: JSON.stringify({ message: question, history, language: source.language === "en" ? "en" : "ja", conversation, turn }),
       cache: "no-store",
       signal: controller.signal,
     });

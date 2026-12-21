@@ -1,15 +1,18 @@
 """Public business-card persona. No private knowledge, tools, or outbound actions."""
 import asyncio
+import json
+import os
 import re
 import subprocess
 import threading
 import time
+from datetime import datetime, timedelta, timezone
 from typing import Literal
 
 from fastapi import HTTPException, Request
 from pydantic import BaseModel, Field
 
-PROFILE_VERSION = "2026-12-20-concise-answers-v6"
+PROFILE_VERSION = "2026-12-21-drive-log-v7"
 
 IDENTITY = """
 氏名: 瀬島 和樹 / Kazuki Sejima
@@ -159,9 +162,12 @@ def company_context(gateway, message, history):
 
 
 # ─── 質問と答えの記録（2026-12-19 瀬島 和樹「いつどのような質問をされたか、答えはどのように返したか記録する」・秘書#14230）
-# 保存先: 共有DB cockpit.card_ai_chat_log（表定義 ops/sejima-card/card_ai_chat_log_schema.sql）。
+# 2026-12-21 秘書#14404 瀬島 和樹「結ぶ番号を足して」「ずっとデータとして残したい」「サーバーではなくドライブにためたい」:
+# 保存先は Googleドライブのスプレッドシート「名刺AI 会話記録（ronshoal.com/card）」（Ronshoal_Archives 内・
+# ID は ~/cockpit/configs/card_chat_log.json）。消さずにためる。サーバーのDB（旧 cockpit.card_ai_chat_log）には書かない。
+# 同じ画面での一連のやり取りは「会話番号」で結ぶ（画面を開くたびに新しい番号。人や端末は特定しない）。
 # IP・端末・利用者番号は持たない。メール・電話・LINE ID・住所は保存前に伏せ字にする。
-# 記録の失敗で会話を止めない（別スレッドで書き、例外は種類だけ1行出す）。
+# 記録の失敗で会話を止めない。送れなかった行だけ LOG_PENDING に一時的に置き、次の記録のときに先に送って消す。
 LOG_MASK = "［伏せ字］"
 _LOG_MASKS = [
     re.compile(r"[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}"),
@@ -171,6 +177,13 @@ _LOG_MASKS = [
     re.compile(r"\d+\s*丁目\s*\d+(?:\s*番地?\s*\d*(?:\s*号)?)?"),
     re.compile(r"(?<=[市区町村丁目])\s*\d{1,4}[-−ー]\d{1,4}(?:[-−ー]\d{1,4})?"),
 ]
+LOG_CONFIG = os.path.expanduser("~/cockpit/configs/card_chat_log.json")
+LOG_PENDING = os.path.expanduser("~/cockpit/data/card_chat_log_pending.jsonl")
+LOG_RANGE = "会話記録!A1"
+LOG_VERSION = "2026-12-21-drive-v1"
+JST = timezone(timedelta(hours=9))
+CONVERSATION_ID = re.compile(r"^[A-Za-z0-9-]{8,64}$")
+_LOG_LOCK = threading.Lock()
 
 
 def mask_for_log(text):
@@ -182,46 +195,83 @@ def mask_for_log(text):
     return out, out != text
 
 
-def build_log_row(question, answer, http_status, latency_ms, language, history_len):
+def clean_conversation(value):
+    value = (value or "").strip()
+    return value if CONVERSATION_ID.match(value) else ""
+
+
+def build_log_row(question, answer, http_status, latency_ms, language, conversation="", turn=0, now=None):
+    """One spreadsheet row: 日時, 会話番号, 何問目, 言語, 質問, 答え, 結果, 応答時間, 伏せ字あり, 記録の版."""
     q, masked_q = mask_for_log(question[:1000])
     a, masked_a = mask_for_log((answer or "")[:6000])
-    return {
-        "language": language,
-        "question": q,
-        "answer": a or None,
-        "outcome": "answered" if http_status == 200 and answer else "error",
-        "http_status": http_status,
-        "latency_ms": latency_ms,
-        "history_len": history_len,
-        "masked": masked_q or masked_a,
-    }
+    when = (now or datetime.now(JST)).astimezone(JST).strftime("%Y-%m-%d %H:%M:%S")
+    return [
+        when,
+        clean_conversation(conversation),
+        turn if isinstance(turn, int) and turn > 0 else "",
+        language,
+        q,
+        a,
+        "answered" if http_status == 200 and answer else f"error {http_status}",
+        latency_ms,
+        "はい" if (masked_q or masked_a) else "",
+        LOG_VERSION,
+    ]
 
 
-def _insert_log(row):
+def _append_rows(rows):
+    with open(LOG_CONFIG, encoding="utf-8") as fh:
+        sheet = json.load(fh)["spreadsheet_id"]
+    params = {"spreadsheetId": sheet, "range": LOG_RANGE,
+              # RAW: a question that starts with "=" stays text, never a formula.
+              "valueInputOption": "RAW", "insertDataOption": "INSERT_ROWS"}
+    proc = subprocess.run(
+        ["gws", "sheets", "spreadsheets", "values", "append",
+         "--params", json.dumps(params), "--json", json.dumps({"values": rows}, ensure_ascii=False)],
+        capture_output=True, text=True, timeout=60)
+    if proc.returncode != 0 or '"updates"' not in proc.stdout:
+        raise RuntimeError("append_failed")
+
+
+def _read_pending():
     try:
-        from ronshoal_chat_server import _conn
-        conn = _conn("shared")
+        with open(LOG_PENDING, encoding="utf-8") as fh:
+            return [json.loads(line) for line in fh if line.strip()]
+    except FileNotFoundError:
+        return []
+
+
+def _keep_pending(row):
+    os.makedirs(os.path.dirname(LOG_PENDING), exist_ok=True)
+    with open(LOG_PENDING, "a", encoding="utf-8") as fh:
+        fh.write(json.dumps(row, ensure_ascii=False) + "\n")
+    os.chmod(LOG_PENDING, 0o600)
+
+
+def save_rows(row, append=None):
+    """Send earlier unsent rows first, then this one. Returns True when the sheet has them."""
+    append = append or _append_rows
+    with _LOG_LOCK:
+        pending = _read_pending()
         try:
-            with conn, conn.cursor() as cur:
-                cur.execute(
-                    """insert into cockpit.card_ai_chat_log
-                       (language, question, answer, outcome, http_status, latency_ms, history_len, masked)
-                       values (%(language)s, %(question)s, %(answer)s, %(outcome)s, %(http_status)s,
-                               %(latency_ms)s, %(history_len)s, %(masked)s)""", row)
-        finally:
-            conn.close()
-    except Exception as error:
-        print(f"[card chat log] insert failed category={type(error).__name__}")
+            append(pending + [row])
+        except Exception as error:
+            print(f"[card chat log] drive append failed category={type(error).__name__} pending={len(pending) + 1}")
+            _keep_pending(row)
+            return False
+        if pending:
+            os.remove(LOG_PENDING)
+        return True
 
 
-def record_exchange(question, answer, http_status, started, language, history_len):
+def record_exchange(question, answer, http_status, started, language, conversation="", turn=0):
     try:
         row = build_log_row(question, answer, http_status, int((time.monotonic() - started) * 1000),
-                            language, history_len)
+                            language, conversation, turn)
     except Exception as error:
         print(f"[card chat log] build failed category={type(error).__name__}")
         return
-    threading.Thread(target=_insert_log, args=(row,), daemon=True).start()
+    threading.Thread(target=save_rows, args=(row,), daemon=True).start()
 
 
 class Turn(BaseModel):
@@ -233,6 +283,8 @@ class CardRequest(BaseModel):
     message: str = Field(min_length=1, max_length=500)
     history: list[Turn] = Field(default_factory=list, max_length=6)
     language: Literal["ja", "en"] = "ja"
+    conversation: str = Field(default="", max_length=64)
+    turn: int = Field(default=0, ge=0, le=1000)
 
 
 def build_system(language, company):
@@ -259,16 +311,16 @@ def install(gateway):
             reply = await asyncio.to_thread(gateway._claude_guarded, message,
                                            build_system(body.language, company), history, 40)
         except subprocess.TimeoutExpired:
-            record_exchange(message, None, 504, started, body.language, len(history))
+            record_exchange(message, None, 504, started, body.language, body.conversation, body.turn)
             raise HTTPException(504, "temporarily_unavailable") from None
         except Exception:
             # Do not leak provider errors, private context, or question text.
-            record_exchange(message, None, 503, started, body.language, len(history))
+            record_exchange(message, None, 503, started, body.language, body.conversation, body.turn)
             raise HTTPException(503, "temporarily_unavailable") from None
         if not isinstance(reply, str) or not reply.strip():
-            record_exchange(message, None, 502, started, body.language, len(history))
+            record_exchange(message, None, 502, started, body.language, body.conversation, body.turn)
             raise HTTPException(502, "empty_reply")
         # The public name is a factual field; preserve its approved spacing.
         answer = reply.strip().replace("瀬島和樹", "瀬島 和樹")[:2000]
-        record_exchange(message, answer, 200, started, body.language, len(history))
+        record_exchange(message, answer, 200, started, body.language, body.conversation, body.turn)
         return {"reply": answer}

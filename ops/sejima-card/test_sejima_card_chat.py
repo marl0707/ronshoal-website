@@ -152,23 +152,67 @@ class CardTests(unittest.IsolatedAsyncioTestCase):
 if __name__ == "__main__": unittest.main()
 
 
+def setUpModule():
+    # Tests must never write to the real Drive sheet (#14404): send rows to a list instead.
+    import tempfile, os
+    import sejima_card_chat as card
+    global SENT_ROWS
+    SENT_ROWS = []
+    card._append_rows = SENT_ROWS.extend
+    card.LOG_PENDING = os.path.join(tempfile.mkdtemp(), "pending.jsonl")
+
+
 class CardChatLogTest(unittest.TestCase):
     def test_contact_details_are_masked_before_saving(self):
         import sejima_card_chat as card
         row = card.build_log_row("連絡は taro@example.com か 090-1234-5678、LINE ID: taro_01 へ",
-                                 "了解しました", 200, 1200, "ja", 2)
-        self.assertNotIn("taro@example.com", row["question"])
-        self.assertNotIn("090-1234-5678", row["question"])
-        self.assertNotIn("taro_01", row["question"])
-        self.assertTrue(row["masked"])
-        self.assertEqual(row["outcome"], "answered")
-        self.assertEqual(row["language"], "ja")
-        self.assertEqual(row["history_len"], 2)
-        self.assertNotIn("ip", row)
+                                 "了解しました", 200, 1200, "ja", "3f1c2b9a-1111-4222-8333-444455556666", 2)
+        joined = " ".join(map(str, row))
+        for raw in ("taro@example.com", "090-1234-5678", "taro_01"):
+            self.assertNotIn(raw, joined)
+        self.assertEqual(row[1], "3f1c2b9a-1111-4222-8333-444455556666")
+        self.assertEqual(row[2], 2)
+        self.assertEqual(row[3], "ja")
+        self.assertEqual(row[6], "answered")
+        self.assertEqual(row[8], "はい")
+        self.assertEqual(len(row), 10)
 
-    def test_failed_reply_is_saved_as_error(self):
+    def test_failed_reply_is_saved_as_error_and_bad_ids_are_dropped(self):
         import sejima_card_chat as card
-        row = card.build_log_row("こんにちは", None, 503, 10, "en", 0)
-        self.assertEqual(row["outcome"], "error")
-        self.assertIsNone(row["answer"])
-        self.assertFalse(row["masked"])
+        row = card.build_log_row("こんにちは", None, 503, 10, "en", "<script>", 0)
+        self.assertEqual(row[6], "error 503")
+        self.assertEqual(row[5], "")
+        self.assertEqual(row[1], "")
+        self.assertEqual(row[2], "")
+        self.assertEqual(row[8], "")
+
+    def test_time_is_japan_time(self):
+        import sejima_card_chat as card
+        from datetime import datetime, timezone
+        row = card.build_log_row("hi", "ok", 200, 1, "en", now=datetime(2026, 12, 20, 15, 30, tzinfo=timezone.utc))
+        self.assertEqual(row[0], "2026-12-21 00:30:00")
+
+    def test_unsent_rows_wait_and_are_sent_first_next_time(self):
+        import tempfile, os
+        import sejima_card_chat as card
+        with tempfile.TemporaryDirectory() as tmp:
+            card.LOG_PENDING = os.path.join(tmp, "pending.jsonl")
+            sent = []
+            def broken(rows):
+                raise RuntimeError("drive down")
+            self.assertFalse(card.save_rows(["r1"], append=broken))
+            self.assertFalse(card.save_rows(["r2"], append=broken))
+            self.assertTrue(card.save_rows(["r3"], append=sent.extend))
+            self.assertEqual(sent, [["r1"], ["r2"], ["r3"]])
+            self.assertFalse(os.path.exists(card.LOG_PENDING))
+
+    def test_no_database_write_remains(self):
+        import inspect
+        import sejima_card_chat as card
+        source = inspect.getsource(card)
+        self.assertNotIn("insert into", source.lower())
+        self.assertIn('"valueInputOption": "RAW"', source)
+
+    def test_tests_do_not_touch_the_real_sheet(self):
+        import sejima_card_chat as card
+        self.assertIs(card._append_rows.__self__, SENT_ROWS)
