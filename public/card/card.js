@@ -9,6 +9,8 @@
   let busy = false;
   let waitKey = 'pending';
   const history = [];
+  const conversation = (crypto.randomUUID ? crypto.randomUUID() : Date.now().toString(36) + '-' + Math.random().toString(36).slice(2, 12));
+  let turn = 0;
   function setLanguage(lang) {
     language = lang;
     const t = copy[lang];
@@ -58,7 +60,7 @@
     const slowTimer=setTimeout(stage('slow'),8000), verySlowTimer=setTimeout(stage('verySlow'),25000);
     const controller=new AbortController(); const timer=setTimeout(() => controller.abort(),55000);
     try {
-      const response=await fetch('/api/sejima',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({question,history:history.slice(-6),language}),signal:controller.signal});
+      const response=await fetch('/api/sejima',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({question,history:history.slice(-6),language,conversation,turn:++turn}),signal:controller.signal});
       if(!response.ok) { const error=new Error('unavailable'); error.limited=response.status===429; throw error; }
       const data=await response.json(); if(typeof data.reply!=='string'||!data.reply.trim()) throw new Error('empty');
       pending.querySelector('p').classList.remove('pending'); render(pending.querySelector('p'),data.reply);
