@@ -20,6 +20,8 @@ const nextConfig: NextConfig = {
         { source: "/nfc-slides", destination: "/nfc-slides/index.html" },
         // 2026-12-23: NFC付きシャンパンのスマホページ見本（架空の店・人物、noindex、秘書#15079）。商談資料のQRから開く。
         { source: "/nfc-champagne", destination: "/nfc-champagne/index.html" },
+        // 2026-12-24: 上の見本に付く提案資料（中身は暗号化・noindex・秘書#15360）。鍵つきのURLでだけ開く。鍵はリポジトリに置かない。
+        { source: "/nfc-champagne/plan", destination: "/nfc-champagne/plan/index.html" },
         // 2026-12-11: 事業別のスライド資料（秘書#5424・noindex）。/nfc-slides と同じ見た目の共通の枠で生成。
         { source: "/kenshin-slides", destination: "/kenshin-slides/index.html" },
         { source: "/ai-slides", destination: "/ai-slides/index.html" },
