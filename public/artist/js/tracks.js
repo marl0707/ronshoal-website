@@ -54,7 +54,7 @@
   document.title = `${track.title} | 瀬島和樹 — KAZUKI SEJIMA`;
   document.querySelector("#number").textContent = track.no;
   document.querySelector("#title").textContent = track.title;
-  document.querySelector("#duration").textContent = `${track.duration} / KEN9KAI`;
+  document.querySelector("#duration").textContent = `${track.duration} / girigiri`;
   document.querySelector("#intro").textContent = track.intro;
   document.querySelector("#tagline").textContent = track.tagline;
   const cover = document.querySelector("#cover");
