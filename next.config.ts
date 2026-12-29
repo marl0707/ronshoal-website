@@ -138,6 +138,8 @@ const nextConfig: NextConfig = {
   },
   async redirects() {
     return [
+      // 2026-12-30: /artist は相対パスのCSS・リンクがずれて崩れるため、正しく表示される実ファイルへ送る（秘書#16064）。
+      { source: "/artist", destination: "/artist/index.html", permanent: false },
       { source: "/services/ai-burger", destination: "/ai.html", permanent: false },
       { source: "/services/kenshin-plus", destination: "/kenshin.html", permanent: false },
       // 健康パスポート（オンライン診療）は休止中。配下ページへの直アクセスをトップへ一時リダイレクト（permanent:false=307・再開時にこの2行を削除）。2026-07-06
